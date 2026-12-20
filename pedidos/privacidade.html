@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Política de privacidade · RM Cozinha Artesanal</title>
+  <meta name="theme-color" content="#6e2a12">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="apple-touch-icon" href="../icones/apple-touch-icon.png">
+  <script src="../config.js?v=0.8.0"></script>
+  <meta name="description" content="Política de privacidade do site de pedidos da RM Cozinha Artesanal.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Tokens centralizados. Paleta da logo RM: chocolate, creme, rosa, azul, amarelo e lilás pastel. */
+:root {
+  --c-primary: #6e2a12;        /* chocolate das letras da logo */
+  --c-primary-strong: #4b1a0a; /* chocolate escuro (títulos) */
+  --c-primary-soft: #f6e8dc;
+  --c-caramel: #b97554;        /* pesponto tracejado */
+  --c-pink: #f8909a;           /* gotas e corações (decorativo) */
+  --c-pink-border: #ffa6a6;
+  --c-pink-soft: #fde4e4;
+  --c-blue: #cde2ee;
+  --c-yellow: #ffd07f;
+  --c-lilac: #d6cfe0;
+  --c-accent: #f8909a;
+  --c-accent-text: #a8424d;    /* rosa com contraste para texto */
+  --c-bg: #fffaf0;             /* creme claro do fundo */
+  --c-cream: #fff3db;          /* creme da logo */
+  --c-surface: #ffffff;
+  --c-text: #3d2a22;
+  --c-muted: #7a6458;
+  --c-border: #eee1d2;
+  --c-ok: #2f7a57;   --c-ok-soft: #e3f2ea;
+  --c-warn: #8a5a12; --c-warn-soft: #fbf0dc;
+  --c-danger: #a63d4e; --c-danger-soft: #f8e4e7;
+
+  --f-title: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-script: 'Dancing Script', 'Segoe Script', cursive;
+  --f-body: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fs-xs: .78rem; --fs-sm: .875rem; --fs-md: 1rem; --fs-lg: 1.2rem; --fs-xl: 1.5rem; --fs-2xl: 2.1rem;
+
+  --sp-1: .25rem; --sp-2: .5rem; --sp-3: .75rem; --sp-4: 1rem; --sp-5: 1.25rem; --sp-6: 1.5rem; --sp-8: 2rem; --sp-10: 2.5rem;
+  --radius: 18px; --radius-sm: 12px; --radius-pill: 999px;
+  --shadow: 0 1px 2px rgba(110, 42, 18, .05), 0 8px 28px rgba(110, 42, 18, .07);
+  --shadow-lg: 0 20px 60px rgba(75, 26, 10, .22);
+  --tap: 44px;
+  --ease: cubic-bezier(.2, .7, .3, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+html, body { margin: 0; background: var(--c-bg); color: var(--c-text); font: var(--fs-md)/1.55 var(--f-body); }
+body { min-height: 100vh; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--f-title); font-weight: 800; line-height: 1.15; margin: 0 0 var(--sp-3); color: var(--c-primary-strong); letter-spacing: .01em; }
+h1 { font-size: var(--fs-2xl); } h2 { font-size: var(--fs-xl); } h3 { font-size: var(--fs-lg); font-weight: 700; }
+p { margin: 0 0 var(--sp-3); }
+a { color: var(--c-primary); }
+img { max-width: 100%; display: block; }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.container { width: min(100% - 2rem, 980px); margin-inline: auto; }
+.narrow { width: min(100% - 2rem, 560px); margin-inline: auto; }
+.stack > * + * { margin-top: var(--sp-4); }
+.row { display: flex; gap: var(--sp-3); align-items: center; flex-wrap: wrap; }
+.row.between { justify-content: space-between; }
+.grow { flex: 1 1 auto; }
+.grid { display: grid; gap: var(--sp-4); }
+.grid.cols-2 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.grid.cols-4 { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.muted { color: var(--c-muted); }
+.small { font-size: var(--fs-sm); } .xs { font-size: var(--fs-xs); }
+.center { text-align: center; }
+.mono { font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.ornament { display: flex; align-items: center; gap: var(--sp-3); color: var(--c-accent); justify-content: center; font-size: var(--fs-sm); }
+.heart-line { display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--c-accent); margin: var(--sp-2) auto var(--sp-4); }
+.heart-line::before, .heart-line::after { content: ''; height: 1px; width: min(30vw, 140px); background: linear-gradient(90deg, transparent, var(--c-accent)); }
+.heart-line::after { transform: scaleX(-1); }
+.heart-line svg { width: 16px; height: 16px; fill: currentColor; }
+.script { font-family: var(--f-script); font-weight: 700; color: var(--c-primary-strong); line-height: 1.2; }
+.ico { display: inline-grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 50%; background: var(--c-primary); color: #fff; }
+.ico svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.ico.sm { width: 36px; height: 36px; } .ico.sm svg { width: 20px; height: 20px; }
+.price { display: inline-flex; align-items: center; justify-content: center; min-width: 92px; padding: 6px 14px; border-radius: 8px; background: var(--c-primary);
+  color: #fff; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; box-shadow: 0 2px 6px rgba(75, 26, 10, .18); }
+.ornament::before, .ornament::after { content: ''; height: 1px; width: 48px; background: linear-gradient(90deg, transparent, var(--c-accent)); }
+.ornament::after { transform: scaleX(-1); }
+
+/* Cartões */
+.card { background: var(--c-surface); border: 1px solid var(--c-border); border-radius: var(--radius); padding: var(--sp-5); box-shadow: var(--shadow); }
+.card.flat { box-shadow: none; }
+.card.tight { padding: var(--sp-4); }
+.card h3 { margin-bottom: var(--sp-2); }
+
+/* Botões */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2); min-height: var(--tap); padding: 0 var(--sp-5);
+  border: 1px solid transparent; border-radius: var(--radius-pill); background: var(--c-primary); color: #fff; font: 700 var(--fs-md) var(--f-body);
+  cursor: pointer; text-decoration: none; transition: background .2s var(--ease), transform .1s; white-space: nowrap; }
+.btn:hover { background: var(--c-primary-strong); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+.btn.secondary { background: var(--c-surface); color: var(--c-primary-strong); border-color: var(--c-border); }
+.btn.secondary:hover { background: var(--c-primary-soft); }
+.btn.ghost { background: transparent; color: var(--c-primary); padding: 0 var(--sp-3); }
+.btn.ghost:hover { background: var(--c-primary-soft); }
+.btn.danger { background: var(--c-danger); } .btn.danger:hover { background: #86303f; }
+.btn.ok { background: var(--c-ok); } .btn.ok:hover { background: #235e43; }
+.btn.wa { background: #1f7a4d; } .btn.wa:hover { background: #17603c; }
+.btn.sm { min-height: 36px; padding: 0 var(--sp-4); font-size: var(--fs-sm); }
+.btn.block { width: 100%; }
+:focus-visible { outline: 3px solid var(--c-accent); outline-offset: 2px; }
+
+/* Formulários */
+.field { display: flex; flex-direction: column; gap: var(--sp-1); }
+.field > span, .label { font-weight: 700; font-size: var(--fs-sm); color: var(--c-primary-strong); }
+.field small { color: var(--c-muted); font-size: var(--fs-xs); }
+input, select, textarea { width: 100%; min-height: var(--tap); padding: var(--sp-2) var(--sp-3); border: 1px solid var(--c-border); border-radius: var(--radius-sm);
+  background: #fff; color: var(--c-text); font: var(--fs-md) var(--f-body); }
+textarea { min-height: 96px; resize: vertical; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--c-primary); box-shadow: 0 0 0 3px var(--c-primary-soft); }
+input[type=checkbox] { width: 20px; min-height: 20px; height: 20px; accent-color: var(--c-primary); flex: none; margin: 2px 0 0; }
+.check { display: flex; gap: var(--sp-3); align-items: flex-start; font-size: var(--fs-sm); cursor: pointer; }
+.form-grid { display: grid; gap: var(--sp-4); grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.hp { position: absolute; left: -9999px; }
+
+/* Selos e chips */
+.badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border-radius: var(--radius-pill); font-size: var(--fs-xs); font-weight: 700;
+  background: var(--c-primary-soft); color: var(--c-primary-strong); white-space: nowrap; }
+.badge.ok { background: var(--c-ok-soft); color: var(--c-ok); }
+.badge.warn { background: var(--c-warn-soft); color: var(--c-warn); }
+.ok-text { color: var(--c-ok); font-weight: 600; }
+.danger-text { color: var(--c-danger); font-weight: 600; }
+.badge.danger { background: var(--c-danger-soft); color: var(--c-danger); }
+.badge.gray { background: #f1ece7; color: var(--c-muted); }
+.chip { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; min-height: var(--tap); padding: var(--sp-2) var(--sp-4);
+  border: 1px solid var(--c-border); border-radius: var(--radius-sm); background: #fff; color: var(--c-primary-strong); font: 700 var(--fs-md) var(--f-body); cursor: pointer; }
+.chip:hover { border-color: var(--c-caramel); background: var(--c-primary-soft); }
+.chip[aria-pressed=true] { background: var(--c-primary); border-color: var(--c-primary); color: #fff; }
+.chip:disabled { opacity: .4; cursor: not-allowed; background: #f6f1ec; }
+
+/* Alertas, toast, carregamento */
+.alert { padding: var(--sp-3) var(--sp-4); border-radius: var(--radius-sm); background: var(--c-primary-soft); color: var(--c-primary-strong); font-size: var(--fs-sm); }
+.alert.warn { background: var(--c-warn-soft); color: var(--c-warn); }
+.alert.danger { background: var(--c-danger-soft); color: var(--c-danger); }
+.alert.ok { background: var(--c-ok-soft); color: var(--c-ok); }
+#toasts { position: fixed; left: 50%; bottom: calc(var(--sp-6) + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 1000; pointer-events: none;
+  display: flex; flex-direction: column; gap: var(--sp-2); width: min(92vw, 420px); pointer-events: none; }
+.toast { padding: var(--sp-3) var(--sp-4); border-radius: var(--radius-sm); background: var(--c-primary-strong); color: #fff; box-shadow: var(--shadow-lg);
+  font-size: var(--fs-sm); animation: rise .25s var(--ease); pointer-events: auto; }
+.toast.danger { background: var(--c-danger); } .toast.ok { background: var(--c-ok); }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+.spinner { width: 22px; height: 22px; border: 3px solid var(--c-pink-soft); border-top-color: var(--c-primary); border-radius: 50%; animation: spin .8s linear infinite; }
+.loading { display: flex; justify-content: center; padding: var(--sp-8); }
+@keyframes spin { to { transform: rotate(360deg); } }
+.empty { text-align: center; color: var(--c-muted); padding: var(--sp-8) var(--sp-4); font-size: var(--fs-sm); }
+
+/* Modal */
+.modal-back { position: fixed; inset: 0; background: rgba(61, 42, 34, .45); z-index: 900; display: flex; align-items: flex-end; justify-content: center; animation: fade .2s; }
+.modal { background: var(--c-bg); width: 100%; max-height: 92vh; overflow: auto; border-radius: 20px 20px 0 0; padding: var(--sp-5); box-shadow: var(--shadow-lg);
+  animation: rise .25s var(--ease); padding-bottom: calc(var(--sp-5) + env(safe-area-inset-bottom)); }
+.modal-head { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-4); }
+.modal-head h2 { margin: 0; font-size: 1.5rem; }
+@media (min-width: 720px) { .modal-back { align-items: center; } .modal { width: min(640px, 94vw); border-radius: var(--radius); } }
+@keyframes fade { from { opacity: 0; } }
+
+/* Tabelas/listas */
+.list { display: flex; flex-direction: column; gap: var(--sp-2); }
+.item { display: flex; gap: var(--sp-3); align-items: center; padding: var(--sp-3) var(--sp-4); background: #fff; border: 1px solid var(--c-border); border-radius: var(--radius-sm); }
+.item.clickable { cursor: pointer; } .item.clickable:hover { border-color: var(--c-caramel); background: #fffcf6; }
+.item .grow { min-width: 0; overflow-wrap: anywhere; }
+.item .tags { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex: none; }
+@media (min-width: 600px) { .item .tags { flex-direction: row-reverse; align-items: center; } }
+@media (max-width: 480px) { .card { padding: var(--sp-4); } .item { padding: var(--sp-3); gap: var(--sp-2); } }
+.item .time { font-weight: 700; color: var(--c-primary-strong); min-width: 52px; font-variant-numeric: tabular-nums; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+th, td { text-align: left; padding: var(--sp-2) var(--sp-3); border-bottom: 1px solid var(--c-border); }
+th { color: var(--c-muted); font-weight: 700; font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .05em; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: var(--sp-1) var(--sp-4); font-size: var(--fs-sm); }
+.kv dt { color: var(--c-muted); } .kv dd { margin: 0; font-weight: 600; }
+.tabs { display: flex; gap: var(--sp-1); overflow-x: auto; border-bottom: 1px solid var(--c-border); margin-bottom: var(--sp-4); scrollbar-width: none; }
+.tabs button { background: none; border: 0; border-bottom: 3px solid transparent; padding: var(--sp-3) var(--sp-3); font: 700 var(--fs-sm) var(--f-body);
+  color: var(--c-muted); cursor: pointer; white-space: nowrap; min-height: var(--tap); }
+.tabs button[aria-selected=true] { color: var(--c-primary-strong); border-bottom-color: var(--c-primary); }
+.tabs .count { margin-left: 4px; }
+.seg { display: inline-flex; border: 1px solid var(--c-border); border-radius: var(--radius-pill); padding: 3px; background: #fff; }
+.seg button { border: 0; background: none; border-radius: var(--radius-pill); padding: 6px 14px; font: 700 var(--fs-sm) var(--f-body); color: var(--c-muted); cursor: pointer; min-height: 34px; }
+.seg button[aria-pressed=true] { background: var(--c-primary); color: #fff; }
+.stat { display: flex; flex-direction: column; gap: 2px; }
+.stat b { font: 800 1.9rem/1 var(--f-title); color: var(--c-primary-strong); }
+.stat span { font-size: var(--fs-xs); color: var(--c-muted); text-transform: uppercase; letter-spacing: .06em; font-weight: 700; }
+.bar { height: 8px; border-radius: 4px; background: var(--c-primary-soft); overflow: hidden; }
+.bar > i { display: block; height: 100%; background: linear-gradient(90deg, var(--c-pink), var(--c-primary)); border-radius: 4px; }
+.btn.wa { background: #1f7a4d; }
+.dashed { border: 2px dashed var(--c-caramel); border-radius: var(--radius); }
+.drops { display: inline-flex; gap: 5px; vertical-align: middle; }
+.drops i { width: 8px; height: 12px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; display: block; }
+.drops i:nth-child(1) { background: var(--c-pink); } .drops i:nth-child(2) { background: var(--c-yellow); } .drops i:nth-child(3) { background: var(--c-blue); } .drops i:nth-child(4) { background: var(--c-lilac); }
+</style>
+
+  <style>
+    body.priv { background: var(--c-bg); font-size: 1.02rem; line-height: 1.65; }
+    .pnav { position: sticky; top: 0; z-index: 5; background: rgba(255, 250, 240, .85); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border-bottom: 1px solid var(--c-border); }
+    .pnav div { width: min(100% - 2rem, 760px); margin: 0 auto; height: 52px; display: flex; align-items: center; justify-content: space-between; }
+    .pnav a { color: var(--c-primary); text-decoration: none; font-weight: 700; font-size: .92rem; }
+    .pnav b { font: 700 1.4rem var(--f-script); color: var(--c-primary); }
+    article { width: min(100% - 2.5rem, 760px); margin: 0 auto; padding: 40px 0 64px; }
+    article h1 { font: 700 clamp(2.2rem, 8vw, 3rem)/1.05 var(--f-script); color: var(--c-primary); margin: 0 0 6px; }
+    article .meta { color: var(--c-muted); margin-bottom: 28px; }
+    article h2 { font-size: 1.3rem; margin: 34px 0 8px; }
+    article ul { padding-left: 1.2rem; } article li { margin: 6px 0; }
+    .box { background: #fff; border-radius: 20px; padding: 20px 22px; box-shadow: var(--shadow); }
+    footer { text-align: center; color: var(--c-muted); font-size: .8rem; padding: 0 0 40px; }
+  </style>
+</head>
+<body class="priv">
+  <nav class="pnav" aria-label="Navegação"><div><b>RM Cozinha Artesanal</b><a href="./">← Voltar aos pedidos</a></div></nav>
+  <article>
+    <h1>Política de privacidade</h1>
+    <p class="meta">Atualizada em 20 de dezembro de 2026.</p>
+    <div class="box">
+      <p style="margin:0">Esta política explica como a <strong>RM Cozinha Artesanal</strong> trata os seus dados pessoais quando você faz um pedido por este site,
+        pelo WhatsApp ou diretamente conosco, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018 — LGPD).</p>
+    </div>
+
+    <h2>Quem é a responsável</h2>
+    <p>Rosane Mathias — RM Cozinha Artesanal, Passo Fundo — RS. <span id="contato">Contato para assuntos de privacidade: pelo WhatsApp informado no site.</span></p>
+
+    <h2>Quais dados usamos</h2>
+    <ul>
+      <li><strong>Para o pedido:</strong> nome, número de WhatsApp, e-mail (opcional), itens escolhidos, data e horário, forma de receber e, na entrega, o endereço.</li>
+      <li><strong>Pedido personalizado:</strong> a descrição e as fotos de referência que você enviar. As fotos ficam em uma pasta privada, vista só por nós.</li>
+      <li><strong>Pagamentos:</strong> valores, forma e data dos pagamentos que você fizer. O site não pede dados de cartão nem CPF.</li>
+      <li><strong>Observações:</strong> preferências que você nos contar (por exemplo, restrições alimentares), usadas apenas para preparar o seu pedido.</li>
+      <li><strong>Equipe:</strong> e-mail da conta Google de quem usa o painel interno.</li>
+    </ul>
+    <p>Não usamos cookies de publicidade nem ferramentas de rastreamento. O carrinho fica guardado só no seu navegador até você fechar a aba.</p>
+
+    <h2>Para que usamos</h2>
+    <ul>
+      <li>Receber, confirmar, produzir e entregar o seu pedido e enviar o orçamento — base legal: procedimentos preliminares e execução do contrato (art. 7º, V).</li>
+      <li>Falar com você pelo WhatsApp sobre o pedido — mesma base legal.</li>
+      <li>Registrar pagamentos e manter o histórico — bases legais: cumprimento de obrigação legal e exercício regular de direitos (art. 7º, II e VI).</li>
+      <li>Restrições alimentares que você informar — base legal: o seu consentimento (art. 11, I), só para a segurança do que preparamos.</li>
+      <li>Evitar uso abusivo do site (limite de pedidos por número de WhatsApp) — base legal: legítimo interesse (art. 7º, IX).</li>
+    </ul>
+
+    <h2>Com quem os dados são compartilhados</h2>
+    <p>Os dados não são vendidos nem cedidos para marketing. Usamos serviços que os processam em nosso nome:</p>
+    <ul>
+      <li><strong>Google</strong> (Planilhas, Drive e Apps Script): guarda o cadastro, os pedidos, as fotos e as cópias de segurança.</li>
+      <li><strong>Google Firebase</strong>: login da equipe no painel interno.</li>
+      <li><strong>GitHub</strong>: hospeda as páginas deste site; como qualquer servidor, registra dados técnicos de acesso, como o endereço IP.</li>
+      <li><strong>Google Fonts</strong>: fornece as fontes do site.</li>
+      <li><strong>WhatsApp</strong>: quando conversamos sobre o pedido.</li>
+    </ul>
+    <p>Esses serviços podem guardar dados em servidores fora do Brasil, com as garantias previstas no art. 33 da LGPD.</p>
+
+    <h2>Por quanto tempo guardamos</h2>
+    <p>Enquanto houver pedidos e por até 5 anos depois do último, para histórico e defesa de direitos. Registros de pagamento podem ser mantidos pelo prazo
+      exigido em lei. Se você pedir a exclusão, apagamos ou anonimizamos o que não precisar ser guardado por obrigação legal.</p>
+
+    <h2>Como protegemos</h2>
+    <p>O painel interno só abre com as contas Google autorizadas. Os dados ficam na conta Google do negócio, com cópia de segurança diária,
+      e as alterações importantes ficam registradas. O link de acompanhamento do pedido é único e não deve ser compartilhado.</p>
+
+    <h2>Os seus direitos</h2>
+    <p>Você pode pedir, a qualquer momento e sem custo: confirmação de que tratamos os seus dados, acesso, correção, exclusão ou anonimização,
+      portabilidade, informação sobre com quem compartilhamos e a retirada do consentimento. Basta falar conosco pelo WhatsApp.
+      Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).</p>
+
+    <h2>Alterações</h2>
+    <p>Esta política pode ser atualizada. A data no topo da página mostra a versão em vigor.</p>
+  </article>
+  <footer>RM Cozinha Artesanal · Doces e Salgados · Passo Fundo — RS</footer>
+  <script>
+/*
+ * Cliente da API: toda leitura/escrita passa por api() no servidor.
+ * Site estático (GitHub Pages): POST para APP_CONFIG.apiUrl (doPost do Apps Script).
+ * Página servida pelo próprio Apps Script: google.script.run (reserva).
+ */
+window.API = {
+  token: null,
+  beforeCall: null, // painel: renova o token antes da chamada
+  onAuthError: null,
+  NET_ERR: { code: 'NETWORK', message: 'Sem conexão com o servidor. Verifique a internet e tente novamente.' },
+  send: function (req) {
+    var self = this, cfg = window.APP_CONFIG || {};
+    if (cfg.apiUrl) {
+      // limite de 45 s: sem resposta, a tela mostra o erro em vez de ficar carregando para sempre
+      var ctl = window.AbortController ? new AbortController() : null;
+      var timer = ctl ? setTimeout(function () { ctl.abort(); }, cfg.timeoutMs || 45000) : null;
+      return fetch(cfg.apiUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(req), redirect: 'follow', signal: ctl ? ctl.signal : undefined })
+        .then(function (r) { return r.json(); }, function () { throw self.NET_ERR; })
+        .catch(function (e) { throw e && e.code ? e : self.NET_ERR; })
+        .then(function (r) { clearTimeout(timer); return r; }, function (e) { clearTimeout(timer); throw e; });
+    }
+    return new Promise(function (resolve, reject) {
+      google.script.run.withSuccessHandler(resolve).withFailureHandler(function () { reject(self.NET_ERR); }).api(req);
+    });
+  },
+  call: function (action, payload, _retry) {
+    var self = this;
+    var ready = self.beforeCall ? self.beforeCall() : Promise.resolve();
+    return ready.then(function () {
+      return self.send({ action: action, payload: payload || {}, token: self.token });
+    }).then(function (r) {
+      if (r && r.ok) return r.data;
+      var e = (r && r.error) || { code: 'INTERNAL', message: 'Resposta inválida do servidor.' };
+      if (e.code === 'UNAUTHORIZED' && self.onAuthError && !_retry) {
+        return self.onAuthError().then(function () { return self.call(action, payload, true); });
+      }
+      throw e;
+    });
+  }
+};
+
+/* Utilitários de interface */
+var U = (function () {
+  function h(tag, attrs) {
+    var el = document.createElement(tag);
+    attrs = attrs || {};
+    Object.keys(attrs).forEach(function (k) {
+      var v = attrs[k];
+      if (v === null || v === undefined || v === false) return;
+      if (k === 'class') el.className = v;
+      else if (k === 'text') el.textContent = v;
+      else if (k === 'html') el.innerHTML = v;
+      else if (k.slice(0, 2) === 'on') el.addEventListener(k.slice(2), v);
+      else if (k === 'value') el.value = v;
+      else if (k === 'checked') el.checked = !!v;
+      else el.setAttribute(k, v === true ? '' : v);
+    });
+    for (var i = 2; i < arguments.length; i++) append(el, arguments[i]);
+    return el;
+  }
+  function append(el, c) {
+    if (c === null || c === undefined || c === false) return;
+    if (Array.isArray(c)) return c.forEach(function (x) { append(el, x); });
+    el.appendChild(typeof c === 'object' ? c : document.createTextNode(String(c)));
+  }
+  function clear(el) { while (el.firstChild) el.removeChild(el.firstChild); return el; }
+  function mount(el, content) { clear(el); append(el, content); return el; }
+  var MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+  var DIAS = ['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+  var DIAS_C = ['dom','seg','ter','qua','qui','sex','sáb'];
+  function parse(ymd) { return new Date(Date.UTC(+ymd.slice(0, 4), +ymd.slice(5, 7) - 1, +ymd.slice(8, 10))); }
+  function ymd(d) { return d.toISOString().slice(0, 10); }
+  function addDays(s, n) { var d = parse(s); d.setUTCDate(d.getUTCDate() + n); return ymd(d); }
+  function weekday(s) { return parse(s).getUTCDay(); }
+  function today() {
+    var p = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    return p;
+  }
+  function br(s) { return s ? s.slice(8, 10) + '/' + s.slice(5, 7) + '/' + s.slice(0, 4) : ''; }
+  function longDate(s) { return DIAS[weekday(s)] + ', ' + (+s.slice(8, 10)) + ' de ' + MESES[+s.slice(5, 7) - 1]; }
+  function monthName(s) { return MESES[+s.slice(5, 7) - 1] + ' de ' + s.slice(0, 4); }
+  function money(v) { return (Number(v) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); }
+  function dur(min) { min = Number(min); var h = Math.floor(min / 60), m = min % 60; return h ? h + 'h' + (m ? ('0' + m).slice(-2) : '') : m + ' min'; }
+  function phone(d) {
+    d = String(d || '').replace(/\D/g, ''); if (d.indexOf('55') === 0 && d.length > 11) d = d.slice(2);
+    if (d.length === 11) return '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
+    if (d.length === 10) return '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6);
+    return d;
+  }
+  function maskPhone(input) {
+    input.addEventListener('input', function () {
+      var d = input.value.replace(/\D/g, '').slice(0, 11), o = d;
+      if (d.length > 2) o = '(' + d.slice(0, 2) + ') ' + d.slice(2);
+      if (d.length > 7) o = '(' + d.slice(0, 2) + ') ' + d.slice(2, d.length === 11 ? 7 : 6) + '-' + d.slice(d.length === 11 ? 7 : 6);
+      input.value = o;
+    });
+    return input;
+  }
+  function toast(msg, kind) {
+    var box = document.getElementById('toasts') || document.body.appendChild(h('div', { id: 'toasts', role: 'status', 'aria-live': 'polite' }));
+    var t = h('div', { class: 'toast ' + (kind || '') }, msg);
+    box.appendChild(t);
+    while (box.children.length > 3) box.removeChild(box.firstChild);
+    setTimeout(function () { t.remove(); }, kind === 'danger' ? 6000 : 3500);
+  }
+  function fail(e) { toast((e && e.message) || 'Erro inesperado.', 'danger'); }
+  function loading() { return h('div', { class: 'loading' }, h('div', { class: 'spinner', 'aria-label': 'Carregando' })); }
+  var openModals = [];
+  function modal(title, body, opts) {
+    opts = opts || {};
+    var back = h('div', { class: 'modal-back' });
+    var close = function () { back.remove(); openModals.splice(openModals.indexOf(close), 1); if (opts.onClose) opts.onClose(); };
+    var box = h('div', { class: 'modal', role: 'dialog', 'aria-modal': 'true', 'aria-label': title },
+      h('div', { class: 'modal-head' }, h('h2', { text: title }), h('button', { class: 'btn ghost', 'aria-label': 'Fechar', onclick: close }, '✕')),
+      body);
+    back.appendChild(box);
+    back.addEventListener('mousedown', function (ev) { if (ev.target === back) close(); });
+    document.body.appendChild(back);
+    openModals.push(close);
+    var f = box.querySelector('input,select,textarea'); if (f && !opts.noFocus) setTimeout(function () { f.focus(); }, 50);
+    return { close: close, el: box, body: body };
+  }
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && openModals.length) openModals[openModals.length - 1](); });
+  function confirmDialog(title, text, okLabel, kind) {
+    return new Promise(function (resolve) {
+      var m;
+      var body = h('div', { class: 'stack' }, h('p', { text: text }),
+        h('div', { class: 'row', style: 'justify-content:flex-end' },
+          h('button', { class: 'btn secondary', onclick: function () { m.close(); resolve(false); } }, 'Voltar'),
+          h('button', { class: 'btn ' + (kind || ''), onclick: function () { m.close(); resolve(true); } }, okLabel || 'Confirmar')));
+      m = modal(title, body, { noFocus: true });
+    });
+  }
+  /** Botão com estado de carregamento enquanto a promessa roda. */
+  function busy(btn, promise) {
+    var label = btn.textContent; btn.disabled = true; btn.textContent = 'Aguarde…';
+    return promise.then(function (r) { btn.disabled = false; btn.textContent = label; return r; },
+      function (e) { btn.disabled = false; btn.textContent = label; throw e; });
+  }
+  function field(label, input, hint) { return h('label', { class: 'field' }, h('span', { text: label }), input, hint ? h('small', { text: hint }) : null); }
+  function uid() { return (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2)); }
+  /** Link do WhatsApp (wa.me) com mensagem opcional. */
+  function waLink(num, msg) { return 'https://wa.me/' + String(num || '').replace(/\D/g, '') + (msg ? '?text=' + encodeURIComponent(msg) : ''); }
+  function heartLine() { var d = h('div', { class: 'heart-line', 'aria-hidden': 'true' }); d.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/></svg>'; return d; }
+  return { heartLine: heartLine, h: h, mount: mount, clear: clear, addDays: addDays, weekday: weekday, today: today, br: br, longDate: longDate, monthName: monthName,
+    money: money, dur: dur, phone: phone, maskPhone: maskPhone, toast: toast, fail: fail, loading: loading, modal: modal,
+    confirm: confirmDialog, busy: busy, field: field, uid: uid, waLink: waLink, DIAS: DIAS, DIAS_C: DIAS_C, MESES: MESES };
+})();
+</script>
+
+  <script>
+    API.call('public.info').then(function (r) {
+      var c = r.config, el = document.getElementById('contato');
+      if (c.whatsapp) { el.textContent = 'Contato para assuntos de privacidade: WhatsApp '; el.appendChild(U.h('a', { href: U.waLink(c.whatsapp) }, U.phone(c.whatsapp))); el.appendChild(document.createTextNode('.')); }
+    }, function () {});
+  </script>
+</body>
+</html>
