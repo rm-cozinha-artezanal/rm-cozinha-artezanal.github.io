@@ -8,7 +8,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" href="../favicon.png">
   <link rel="apple-touch-icon" href="../icones/apple-touch-icon.png">
-  <script src="../config.js?v=0.9.0"></script>
+  <script src="../config.js?v=0.9.1"></script>
   <meta name="robots" content="noindex, nofollow">
   <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -880,15 +880,15 @@ window.Arte = (function () {
     quadrado: { w: 1080, h: 1080, nome: 'Quadrado (1080×1080)', topo: 40, base: 40 }
   };
   var TEMAS = {
-    pascoa:    { nome: 'Páscoa', titulo: 'Feliz Páscoa', cor: '#9b6cc2', deco: 'ovos' },
-    maes:      { nome: 'Dia das Mães', titulo: 'Feliz Dia das Mães', cor: '#d9607a', deco: 'coracoes' },
-    namorados: { nome: 'Dia dos Namorados', titulo: 'Dia dos Namorados', cor: '#c8384f', deco: 'coracoes' },
-    junina:    { nome: 'Festa Junina', titulo: 'Arraiá de Doces', cor: '#c97a16', deco: 'bandeirinhas' },
-    pais:      { nome: 'Dia dos Pais', titulo: 'Feliz Dia dos Pais', cor: '#3f6f99', deco: 'estrelas' },
-    criancas:  { nome: 'Dia das Crianças', titulo: 'Dia das Crianças', cor: '#2f8f84', deco: 'baloes' },
-    natal:     { nome: 'Natal', titulo: 'Feliz Natal', cor: '#b3343f', deco: 'estrelas' },
-    anonovo:   { nome: 'Ano Novo', titulo: 'Feliz Ano Novo', cor: '#a8841b', deco: 'estrelas' },
-    outra:     { nome: 'Outra data', titulo: 'Data especial', cor: C.rosaTexto, deco: 'confete' }
+    pascoa:    { nome: 'Páscoa', titulo: 'Feliz Páscoa', cor: '#9b6cc2', deco: 'ovos', cena: 'pascoa' },
+    maes:      { nome: 'Dia das Mães', titulo: 'Feliz Dia das Mães', cor: '#d9607a', deco: 'coracoes', cena: 'maes' },
+    namorados: { nome: 'Dia dos Namorados', titulo: 'Dia dos Namorados', cor: '#c8384f', deco: 'coracoes', cena: 'namorados' },
+    junina:    { nome: 'Festa Junina', titulo: 'Arraiá de Doces', cor: '#c97a16', deco: 'bandeirinhas', cena: 'junina' },
+    pais:      { nome: 'Dia dos Pais', titulo: 'Feliz Dia dos Pais', cor: '#3f6f99', deco: 'estrelas', cena: 'pais' },
+    criancas:  { nome: 'Dia das Crianças', titulo: 'Dia das Crianças', cor: '#2f8f84', deco: 'baloes', cena: 'criancas' },
+    natal:     { nome: 'Natal', titulo: 'Feliz Natal', cor: '#b3343f', deco: 'estrelas', cena: 'natal' },
+    anonovo:   { nome: 'Ano Novo', titulo: 'Feliz Ano Novo', cor: '#a8841b', deco: 'estrelas', cena: 'anonovo' },
+    outra:     { nome: 'Outra data', titulo: 'Data especial', cor: C.rosaTexto, deco: 'confete', cena: 'outra' }
   };
   var SELOS = ['Novidade', 'Promoção', 'Lançamento', 'Só esta semana', 'Edição limitada'];
   var SUFIXO = { UN: '', CENTO: ' o cento', DUZIA: ' a dúzia', KG: ' o kg' };
@@ -971,8 +971,391 @@ window.Arte = (function () {
     for (var a = 0; a <= Math.PI * 2 + 0.01; a += Math.PI / 24) { var k = 1 + 0.1 * Math.sin(a * 3); ctx.lineTo(x + Math.cos(a) * rx * k, y + Math.sin(a) * ry * k); }
     ctx.closePath(); ctx.fill(); ctx.restore();
   }
+  /* ---------- cenas das datas comemorativas (v0.9.2) ---------- */
+  var NT = { verm: '#b3343f', vermEsc: '#7f1f2a', verde: '#2f5d46', verdeEsc: '#1f4233', verdeClaro: '#4f8a63', ouro: '#c9a24a', ouroClaro: '#ecd28c' };
+  function floco(ctx, x, y, s, cor, larg) {
+    ctx.save(); ctx.strokeStyle = cor; ctx.lineWidth = larg || Math.max(2, s / 9); ctx.lineCap = 'round'; ctx.translate(x, y);
+    for (var i = 0; i < 6; i++) {
+      ctx.rotate(Math.PI / 3); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -s);
+      ctx.moveTo(0, -s * 0.55); ctx.lineTo(-s * 0.22, -s * 0.75); ctx.moveTo(0, -s * 0.55); ctx.lineTo(s * 0.22, -s * 0.75);
+      ctx.moveTo(0, -s * 0.3); ctx.lineTo(-s * 0.14, -s * 0.42); ctx.moveTo(0, -s * 0.3); ctx.lineTo(s * 0.14, -s * 0.42); ctx.stroke();
+    }
+    ctx.restore();
+  }
+  function bola(ctx, x, y, raio, cor, escura, r) {
+    ctx.save();
+    ctx.fillStyle = 'rgba(0,0,0,.12)'; ctx.beginPath(); ctx.ellipse(x + raio * 0.12, y + raio * 0.16, raio, raio, 0, 0, Math.PI * 2); ctx.fill();
+    var g = ctx.createRadialGradient(x - raio * 0.35, y - raio * 0.4, raio * 0.1, x, y, raio);
+    g.addColorStop(0, 'rgba(255,255,255,.85)'); g.addColorStop(0.18, cor); g.addColorStop(1, escura || cor);
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, raio, 0, Math.PI * 2); ctx.fill();
+    // faixa decorativa
+    ctx.save(); ctx.beginPath(); ctx.arc(x, y, raio, 0, Math.PI * 2); ctx.clip();
+    ctx.strokeStyle = 'rgba(255,240,200,.75)'; ctx.lineWidth = Math.max(2, raio * 0.09); ctx.beginPath(); ctx.ellipse(x, y + raio * 0.05, raio, raio * 0.28, 0, 0.1, Math.PI - 0.1); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,240,200,.85)'; for (var k = -2; k <= 2; k++) { ctx.beginPath(); ctx.arc(x + k * raio * 0.36, y - raio * 0.22 + Math.abs(k) * raio * 0.06, raio * 0.06, 0, Math.PI * 2); ctx.fill(); }
+    ctx.restore();
+    // tampinha
+    ctx.fillStyle = NT.ouro; rr(ctx, x - raio * 0.22, y - raio * 1.12, raio * 0.44, raio * 0.22, raio * 0.05); ctx.fill();
+    ctx.strokeStyle = NT.ouro; ctx.lineWidth = Math.max(2, raio * 0.06); ctx.beginPath(); ctx.arc(x, y - raio * 1.2, raio * 0.1, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+  }
+  function pendente(ctx, x, y0, comp, raio, cor, escura) {
+    ctx.save(); ctx.strokeStyle = NT.ouro; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, y0 + comp - raio * 1.3); ctx.stroke(); ctx.restore();
+    bola(ctx, x, y0 + comp, raio, cor, escura);
+  }
+  function laco(ctx, x, y, s, cor) {
+    ctx.save(); ctx.fillStyle = cor; ctx.translate(x, y);
+    [-1, 1].forEach(function (d) {
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.bezierCurveTo(d * s * 0.6, -s * 0.55, d * s * 1.15, -s * 0.2, d * s * 0.9, s * 0.25); ctx.bezierCurveTo(d * s * 0.7, s * 0.45, d * s * 0.3, s * 0.15, 0, 0); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(-d * s * 0.05, s * 0.05); ctx.lineTo(d * s * 0.45, s * 1.0); ctx.lineTo(d * s * 0.3, s * 1.05); ctx.lineTo(d * s * 0.22, s * 0.92); ctx.lineTo(d * s * 0.1, s * 1.08); ctx.lineTo(-d * s * 0.12, s * 0.12); ctx.fill();
+    });
+    ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.beginPath(); ctx.arc(0, s * 0.03, s * 0.2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = cor; ctx.beginPath(); ctx.arc(0, 0, s * 0.18, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+  function folhaAzevinho(ctx, x, y, s, ang, cor) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.fillStyle = cor; ctx.beginPath(); ctx.moveTo(0, 0);
+    var pts = [[0.18, -0.22], [0.4, -0.16], [0.58, -0.26], [0.78, -0.14], [1, 0], [0.78, 0.14], [0.58, 0.26], [0.4, 0.16], [0.18, 0.22]];
+    pts.forEach(function (p, i) { var q = pts[i - 1] || [0, 0]; ctx.quadraticCurveTo((p[0] + q[0]) / 2 * s, (p[1] + q[1]) / 2 * s * 0.45, p[0] * s, p[1] * s); });
+    ctx.quadraticCurveTo(0.08 * s, 0.05 * s, 0, 0); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.28)'; ctx.lineWidth = Math.max(1.5, s * 0.025); ctx.beginPath(); ctx.moveTo(s * 0.06, 0); ctx.lineTo(s * 0.92, 0); ctx.stroke();
+    ctx.restore();
+  }
+  function azevinho(ctx, x, y, s, ang) {
+    folhaAzevinho(ctx, x, y, s, ang - 0.5, NT.verde); folhaAzevinho(ctx, x, y, s * 0.9, ang + 0.55, NT.verdeClaro);
+    [[0, 0], [s * 0.13, -s * 0.07], [s * 0.1, s * 0.11]].forEach(function (p) {
+      ctx.save(); ctx.fillStyle = '#c8303c'; ctx.beginPath(); ctx.arc(x + p[0] - s * 0.05, y + p[1], s * 0.08, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.beginPath(); ctx.arc(x + p[0] - s * 0.075, y + p[1] - s * 0.025, s * 0.022, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+    });
+  }
+  /** Festão de pinheiro ao longo de uma curva (x0,y0)→(x1,y0) com flecha "cai"; bolinhas e laços opcionais. */
+  function festao(ctx, x0, x1, y0, cai, r, o) {
+    o = o || {};
+    function pt(t) { var xm = (x0 + x1) / 2, ym = y0 + cai * 2; return { x: (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * xm + t * t * x1, y: (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * ym + t * t * y0 }; }
+    var esp = o.esp || 46, verdes = [NT.verdeEsc, NT.verde, NT.verdeClaro, '#3c7556'];
+    ctx.save(); ctx.lineCap = 'round';
+    for (var cam = 0; cam < 3; cam++) {
+      for (var t = 0; t <= 1; t += 0.004) {
+        var p = pt(t), n = 2 + cam;
+        for (var k = 0; k < n; k++) {
+          var a = Math.PI / 2 + (r() - 0.5) * Math.PI * 1.7, len = esp * (0.35 + r() * 0.45) * (cam === 2 ? 0.8 : 1);
+          ctx.strokeStyle = verdes[Math.floor(r() * verdes.length)]; ctx.lineWidth = 3 + r() * 2.5;
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + Math.cos(a) * len, p.y + Math.sin(a) * len); ctx.stroke();
+        }
+      }
+    }
+    ctx.restore();
+    if (o.luzes) {
+      for (var t2 = 0.03; t2 < 1; t2 += 0.045) {
+        var q = pt(t2), cor = [NT.ouroClaro, '#fff3c4', '#ffd88a'][Math.floor(r() * 3)];
+        ctx.save(); ctx.globalAlpha = 0.35; ctx.fillStyle = cor; ctx.beginPath(); ctx.arc(q.x, q.y + 6, 13, 0, Math.PI * 2); ctx.fill();
+        ctx.globalAlpha = 1; ctx.beginPath(); ctx.arc(q.x, q.y + 6, 5.5, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      }
+    }
+    (o.bolas || []).forEach(function (b) { var q = pt(b.t); bola(ctx, q.x, q.y + b.raio * 0.9, b.raio, b.cor, b.escura); });
+    (o.lacos || []).forEach(function (l) { var q = pt(l.t); laco(ctx, q.x, q.y + 4, l.s, l.cor); });
+  }
+  function colinasNeve(ctx, F, cor, arvores, r) {
+    var W = F.w, H = F.h, base = H - F.base - (F.base >= 200 ? 230 : 170);
+    ctx.save(); ctx.fillStyle = cor; ctx.beginPath(); ctx.moveTo(0, H);
+    for (var x = 0; x <= W + 10; x += 10) ctx.lineTo(x, base + 40 + Math.sin(x / W * Math.PI * 2.2 + 0.6) * 34 + Math.sin(x / W * Math.PI * 5) * 12);
+    ctx.lineTo(W, H); ctx.closePath(); ctx.fill(); ctx.restore();
+    if (arvores) [[0.07, 1.05], [0.14, 0.75], [0.88, 0.95], [0.95, 0.7]].forEach(function (a) {
+      var x = a[0] * W, y = base + 40 + Math.sin(a[0] * Math.PI * 2.2 + 0.6) * 34 + Math.sin(a[0] * Math.PI * 5) * 12 + 6, hgt = 150 * a[1];
+      arvore(ctx, x, y, hgt, r);
+    });
+  }
+  function arvore(ctx, x, y, hgt, r) {
+    ctx.save(); ctx.fillStyle = '#7a4a2a'; ctx.fillRect(x - hgt * 0.05, y - hgt * 0.12, hgt * 0.1, hgt * 0.14);
+    [[0, 0.62, 0.5], [0.22, 0.5, 0.42], [0.42, 0.38, 0.34]].forEach(function (c, i) {
+      ctx.fillStyle = i % 2 ? NT.verdeClaro : NT.verde; ctx.beginPath();
+      ctx.moveTo(x, y - hgt * (c[0] + c[2] + 0.1)); ctx.lineTo(x + hgt * c[1] / 2, y - hgt * (c[0] + 0.1)); ctx.lineTo(x - hgt * c[1] / 2, y - hgt * (c[0] + 0.1)); ctx.closePath(); ctx.fill();
+    });
+    ctx.fillStyle = NT.ouro; estrela(ctx, x, y - hgt * 0.98, hgt * 0.1);
+    ctx.fillStyle = '#e9454f'; for (var i = 0; i < 4; i++) { ctx.beginPath(); ctx.arc(x + (r() - 0.5) * hgt * 0.32, y - hgt * (0.2 + r() * 0.55), hgt * 0.03, 0, Math.PI * 2); ctx.fill(); }
+    ctx.restore();
+  }
+  /* --- mais desenhos das datas --- */
+  function colinaY(F, x) { var base = F.h - F.base - (F.base >= 200 ? 230 : 170); return base + 40 + Math.sin(x / F.w * Math.PI * 2.2 + 0.6) * 34 + Math.sin(x / F.w * Math.PI * 5) * 12; }
+  function colinas(ctx, F, cor, desloc) {
+    ctx.save(); ctx.fillStyle = cor; ctx.beginPath(); ctx.moveTo(0, F.h);
+    for (var x = 0; x <= F.w + 10; x += 10) ctx.lineTo(x, colinaY(F, x) + (desloc || 0));
+    ctx.lineTo(F.w, F.h); ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+  function curva(x0, x1, y0, cai) { return function (t) { var xm = (x0 + x1) / 2, ym = y0 + cai * 2; return { x: (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * xm + t * t * x1, y: (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * ym + t * t * y0 }; }; }
+  function cordao(ctx, pt, cor, larg) { ctx.save(); ctx.strokeStyle = cor; ctx.lineWidth = larg || 3; ctx.beginPath(); for (var t = 0; t <= 1.001; t += 0.02) { var p = pt(t); t ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y); } ctx.stroke(); ctx.restore(); }
+  function fio(ctx, x, y0, y1, cor) { ctx.save(); ctx.strokeStyle = cor || NT.ouro; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, y1); ctx.stroke(); ctx.restore(); }
+  function lacinho(ctx, x, y, s, cor) { laco(ctx, x, y, s, cor); }
+  function ovoDec(ctx, x, y, s, cor, cor2) {
+    var rx = s * 0.42, ry = s * 0.56; ctx.save();
+    ctx.fillStyle = 'rgba(0,0,0,.1)'; ctx.beginPath(); ctx.ellipse(x + 5, y + 7, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
+    var g = ctx.createRadialGradient(x - rx * 0.4, y - ry * 0.4, 2, x, y, ry); g.addColorStop(0, '#fff'); g.addColorStop(0.25, cor); g.addColorStop(1, cor);
+    ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); ctx.fill(); ctx.clip();
+    ctx.strokeStyle = cor2; ctx.lineWidth = s * 0.06; ctx.lineJoin = 'round'; ctx.beginPath();
+    for (var i = 0; i <= 10; i++) { var xx = x - rx + i * rx / 5, yy = y + (i % 2 ? -1 : 1) * s * 0.06; i ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); } ctx.stroke();
+    ctx.fillStyle = cor2; for (var k = -2; k <= 2; k++) { ctx.beginPath(); ctx.arc(x + k * rx * 0.38, y - ry * 0.42, s * 0.035, 0, Math.PI * 2); ctx.fill(); }
+    ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.fillRect(x - rx, y + ry * 0.38, rx * 2, s * 0.05);
+    ctx.restore();
+  }
+  function flor(ctx, x, y, s, cor, miolo, n) {
+    n = n || 5; ctx.save(); ctx.fillStyle = cor;
+    for (var i = 0; i < n; i++) { var a = Math.PI * 2 / n * i - Math.PI / 2; ctx.beginPath(); ctx.ellipse(x + Math.cos(a) * s * 0.42, y + Math.sin(a) * s * 0.42, s * 0.36, s * 0.26, a, 0, Math.PI * 2); ctx.fill(); }
+    ctx.fillStyle = miolo || '#f6c14b'; ctx.beginPath(); ctx.arc(x, y, s * 0.2, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  }
+  function rosa(ctx, x, y, s, cor, escura) {
+    ctx.save(); ctx.fillStyle = cor; ctx.beginPath(); ctx.arc(x, y, s * 0.5, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = escura; ctx.lineWidth = Math.max(2, s * 0.05); ctx.lineCap = 'round';
+    for (var i = 0; i < 3; i++) { ctx.beginPath(); ctx.arc(x + s * 0.03 * i, y - s * 0.02 * i, s * (0.38 - i * 0.11), i * 1.4, i * 1.4 + Math.PI * 1.35); ctx.stroke(); }
+    ctx.restore();
+  }
+  function folha(ctx, x, y, s, ang, cor) { ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.fillStyle = cor; ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(s * 0.5, -s * 0.32, s, 0); ctx.quadraticCurveTo(s * 0.5, s * 0.32, 0, 0); ctx.fill(); ctx.restore(); }
+  function guirlandaFlores(ctx, x0, x1, y0, cai, r, flores, folhaCor) {
+    var pt = curva(x0, x1, y0, cai);
+    for (var t = 0; t <= 1; t += 0.012) { var p = pt(t); folha(ctx, p.x, p.y, 34 + r() * 22, Math.PI / 2 + (r() - 0.5) * 2.6, r() < 0.5 ? folhaCor : '#7fa86e'); }
+    for (var t2 = 0.02; t2 < 1; t2 += 0.06) { var q = pt(t2), f = flores[Math.floor(r() * flores.length)], s = 34 + r() * 22; f.rosa ? rosa(ctx, q.x, q.y + 6, s * 1.1, f.c, f.e) : flor(ctx, q.x, q.y + 6, s, f.c, f.e); }
+  }
+  function bandeirolas(ctx, x0, x1, y0, cai, tam, cores, forma, chita) {
+    var pt = curva(x0, x1, y0, cai); cordao(ctx, pt, C.caramelo, 3);
+    var n = Math.max(6, Math.round((x1 - x0) / (tam * 1.25)));
+    for (var i = 0; i <= n; i++) {
+      var p = pt(i / n), cor = cores[i % cores.length], w = tam / 2;
+      ctx.save(); ctx.fillStyle = cor; ctx.beginPath();
+      if (forma === 'tri') { ctx.moveTo(p.x - w, p.y); ctx.lineTo(p.x + w, p.y); ctx.lineTo(p.x, p.y + tam * 1.15); }
+      else { ctx.moveTo(p.x - w, p.y); ctx.lineTo(p.x + w, p.y); ctx.lineTo(p.x + w, p.y + tam); ctx.lineTo(p.x, p.y + tam * 0.72); ctx.lineTo(p.x - w, p.y + tam); }
+      ctx.closePath(); ctx.fill();
+      if (chita) { ctx.clip(); ctx.fillStyle = 'rgba(255,255,255,.55)'; for (var a = 0; a < 5; a++) { ctx.beginPath(); ctx.arc(p.x - w + 8 + (a % 3) * w * 0.8, p.y + 12 + Math.floor(a / 2) * tam * 0.3, tam * 0.07, 0, Math.PI * 2); ctx.fill(); } }
+      ctx.restore();
+    }
+  }
+  function varalCoracoes(ctx, x0, x1, y0, cai, tam, cores) {
+    var pt = curva(x0, x1, y0, cai); cordao(ctx, pt, '#c98f72', 3);
+    for (var i = 1, n = Math.round((x1 - x0) / (tam * 1.4)); i < n; i++) {
+      var p = pt(i / n), s = tam * (i % 2 ? 1 : 0.75); fio(ctx, p.x, p.y, p.y + 14, '#c98f72');
+      ctx.save(); ctx.fillStyle = cores[i % cores.length]; coracao(ctx, p.x, p.y + 10, s); ctx.restore();
+    }
+  }
+  function lanterna(ctx, x, y, s, cor, cor2) {
+    ctx.save(); ctx.fillStyle = '#5b3a22'; ctx.fillRect(x - s * 0.18, y - s * 0.62, s * 0.36, s * 0.1); ctx.fillRect(x - s * 0.18, y + s * 0.52, s * 0.36, s * 0.1);
+    ctx.fillStyle = cor; ctx.beginPath(); ctx.ellipse(x, y, s * 0.42, s * 0.55, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = cor2; ctx.lineWidth = Math.max(2, s * 0.05);
+    [-0.6, -0.2, 0.2, 0.6].forEach(function (k) { ctx.beginPath(); ctx.ellipse(x, y, Math.abs(k) * s * 0.42 + 1, s * 0.55, 0, -Math.PI / 2, Math.PI / 2, k < 0); ctx.stroke(); });
+    ctx.fillStyle = 'rgba(255,255,255,.3)'; ctx.beginPath(); ctx.ellipse(x - s * 0.15, y - s * 0.2, s * 0.08, s * 0.2, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = cor2; ctx.beginPath(); ctx.moveTo(x, y + s * 0.62); ctx.lineTo(x, y + s * 0.9); ctx.stroke(); ctx.restore();
+  }
+  function fogueira(ctx, x, y, s) {
+    ctx.save(); ctx.fillStyle = '#7a4a2a'; [-0.35, 0.35].forEach(function (a) { ctx.save(); ctx.translate(x, y); ctx.rotate(a); rr(ctx, -s * 0.5, -s * 0.07, s, s * 0.14, s * 0.07); ctx.fill(); ctx.restore(); });
+    [['#e8562a', 1], ['#f39a2b', 0.72], ['#ffd65a', 0.45]].forEach(function (c) {
+      var h = s * c[1]; ctx.fillStyle = c[0]; ctx.beginPath(); ctx.moveTo(x, y - h * 1.15); ctx.bezierCurveTo(x + h * 0.55, y - h * 0.55, x + h * 0.5, y, x, y); ctx.bezierCurveTo(x - h * 0.5, y, x - h * 0.55, y - h * 0.55, x, y - h * 1.15); ctx.fill();
+    });
+    ctx.restore();
+  }
+  function milho(ctx, x, y, s, ang) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(ang);
+    ctx.fillStyle = '#f2c230'; ctx.beginPath(); ctx.ellipse(0, -s * 0.5, s * 0.17, s * 0.42, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#d9a514'; for (var i = 0; i < 7; i++) for (var j = -1; j <= 1; j++) { ctx.beginPath(); ctx.arc(j * s * 0.08, -s * 0.82 + i * s * 0.1, s * 0.025, 0, Math.PI * 2); ctx.fill(); }
+    ctx.fillStyle = '#6f9a4a'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(-s * 0.4, -s * 0.3, -s * 0.12, -s * 0.75); ctx.quadraticCurveTo(-s * 0.15, -s * 0.3, 0, 0); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(s * 0.4, -s * 0.3, s * 0.14, -s * 0.7); ctx.quadraticCurveTo(s * 0.15, -s * 0.3, 0, 0); ctx.fill(); ctx.restore();
+  }
+  function gravata(ctx, x, y, s, cor, cor2) {
+    ctx.save(); ctx.fillStyle = cor; ctx.beginPath(); ctx.moveTo(x - s * 0.13, y); ctx.lineTo(x + s * 0.13, y); ctx.lineTo(x + s * 0.08, y + s * 0.16); ctx.lineTo(x - s * 0.08, y + s * 0.16); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(x - s * 0.08, y + s * 0.17); ctx.lineTo(x + s * 0.08, y + s * 0.17); ctx.lineTo(x + s * 0.2, y + s * 0.82); ctx.lineTo(x, y + s); ctx.lineTo(x - s * 0.2, y + s * 0.82); ctx.closePath(); ctx.fill(); ctx.clip();
+    ctx.strokeStyle = cor2; ctx.lineWidth = s * 0.05; for (var k = 0; k < 6; k++) { ctx.beginPath(); ctx.moveTo(x - s * 0.3, y + s * (0.2 + k * 0.16)); ctx.lineTo(x + s * 0.3, y + s * (0.05 + k * 0.16)); ctx.stroke(); }
+    ctx.restore();
+  }
+  function borboleta(ctx, x, y, s, cor) {
+    ctx.save(); ctx.fillStyle = cor; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - s * 0.5, y - s * 0.28); ctx.lineTo(x - s * 0.5, y + s * 0.28); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + s * 0.5, y - s * 0.28); ctx.lineTo(x + s * 0.5, y + s * 0.28); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(0,0,0,.2)'; rr(ctx, x - s * 0.1, y - s * 0.13, s * 0.2, s * 0.26, s * 0.06); ctx.fill(); ctx.fillStyle = cor; rr(ctx, x - s * 0.08, y - s * 0.11, s * 0.16, s * 0.22, s * 0.05); ctx.fill(); ctx.restore();
+  }
+  function pirulito(ctx, x, y, s, cores) {
+    ctx.save(); ctx.fillStyle = '#fff'; ctx.fillRect(x - s * 0.04, y - s * 0.55, s * 0.08, s * 0.9);
+    ctx.fillStyle = cores[0]; ctx.beginPath(); ctx.arc(x, y - s * 0.75, s * 0.32, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = cores[1]; ctx.lineWidth = s * 0.07; ctx.beginPath(); for (var a = 0; a < Math.PI * 5; a += 0.2) { var rr2 = a / (Math.PI * 5) * s * 0.28; ctx.lineTo(x + Math.cos(a) * rr2, y - s * 0.75 + Math.sin(a) * rr2); } ctx.stroke(); ctx.restore();
+  }
+  function balaoCor(ctx, x, y, s, cor, fioLen) {
+    ctx.save(); ctx.strokeStyle = 'rgba(90,60,40,.5)'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(x, y + s * 0.55); ctx.quadraticCurveTo(x + s * 0.2, y + s * 0.55 + (fioLen || s) * 0.5, x, y + s * 0.55 + (fioLen || s)); ctx.stroke();
+    var g = ctx.createRadialGradient(x - s * 0.15, y - s * 0.2, 2, x, y, s * 0.55); g.addColorStop(0, 'rgba(255,255,255,.8)'); g.addColorStop(0.25, cor); g.addColorStop(1, cor);
+    ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(x, y, s * 0.4, s * 0.5, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = cor; ctx.beginPath(); ctx.moveTo(x, y + s * 0.48); ctx.lineTo(x + s * 0.07, y + s * 0.58); ctx.lineTo(x - s * 0.07, y + s * 0.58); ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+  function brilho(ctx, x, y, s, cor) { ctx.save(); ctx.fillStyle = cor; ctx.beginPath(); ctx.moveTo(x, y - s); ctx.quadraticCurveTo(x, y, x + s, y); ctx.quadraticCurveTo(x, y, x, y + s); ctx.quadraticCurveTo(x, y, x - s, y); ctx.quadraticCurveTo(x, y, x, y - s); ctx.fill(); ctx.restore(); }
+  function fogos(ctx, x, y, s, cor, r) {
+    ctx.save(); ctx.strokeStyle = cor; ctx.fillStyle = cor; ctx.lineCap = 'round';
+    for (var i = 0; i < 16; i++) { var a = Math.PI * 2 / 16 * i, r0 = s * 0.25, r1 = s * (0.75 + r() * 0.25); ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x + Math.cos(a) * r0, y + Math.sin(a) * r0); ctx.lineTo(x + Math.cos(a) * r1, y + Math.sin(a) * r1); ctx.stroke(); ctx.beginPath(); ctx.arc(x + Math.cos(a) * (r1 + 10), y + Math.sin(a) * (r1 + 10), 4, 0, Math.PI * 2); ctx.fill(); }
+    ctx.restore();
+  }
+  function serpentina(ctx, x, y, comp, cor, r) {
+    ctx.save(); ctx.strokeStyle = cor; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x, y);
+    for (var t = 0; t <= comp; t += 4) ctx.lineTo(x + Math.sin(t / 14) * 16 + t * 0.12, y + t); ctx.stroke(); ctx.restore();
+  }
+  function globo(ctx, x, y, raio) {
+    ctx.save(); ctx.beginPath(); ctx.arc(x, y, raio, 0, Math.PI * 2); ctx.fillStyle = '#b9bcc4'; ctx.fill(); ctx.clip();
+    for (var i = -6; i <= 6; i++) for (var j = -6; j <= 6; j++) { var v = ((i * 7 + j * 13) % 5 + 5) % 5; ctx.fillStyle = ['#e9ebef', '#c7cad1', '#9ea2ab', '#f6f2e2', '#d9c98f'][v]; ctx.fillRect(x + i * raio * 0.18, y + j * raio * 0.18, raio * 0.17, raio * 0.17); }
+    var g = ctx.createRadialGradient(x - raio * 0.4, y - raio * 0.4, 1, x, y, raio); g.addColorStop(0, 'rgba(255,255,255,.75)'); g.addColorStop(0.4, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(0,0,0,.25)'); ctx.fillStyle = g; ctx.fillRect(x - raio, y - raio, raio * 2, raio * 2);
+    ctx.restore(); ctx.fillStyle = NT.ouro; rr(ctx, x - raio * 0.2, y - raio * 1.1, raio * 0.4, raio * 0.18, 3); ctx.fill();
+  }
+  function coelho(ctx, x, y, s) {
+    ctx.save(); ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#e3d6ea'; ctx.lineWidth = 3;
+    [-1, 1].forEach(function (d) { ctx.save(); ctx.translate(x + d * s * 0.16, y - s * 0.35); ctx.rotate(d * 0.18); ctx.beginPath(); ctx.ellipse(0, -s * 0.35, s * 0.12, s * 0.4, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#f6c3cf'; ctx.beginPath(); ctx.ellipse(0, -s * 0.33, s * 0.06, s * 0.3, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore(); });
+    ctx.beginPath(); ctx.ellipse(x, y - s * 0.12, s * 0.34, s * 0.3, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#4b1a0a'; [-1, 1].forEach(function (d) { ctx.beginPath(); ctx.arc(x + d * s * 0.12, y - s * 0.17, s * 0.035, 0, Math.PI * 2); ctx.fill(); });
+    ctx.fillStyle = '#f08aa0'; ctx.beginPath(); ctx.arc(x, y - s * 0.08, s * 0.04, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  }
+  function confete(ctx, x, y, s, cor, ang) { ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.fillStyle = cor; ctx.fillRect(-s / 2, -s / 5, s, s / 2.5); ctx.restore(); }
+
+  /* Cada data: cores do fundo (Delicado/Divertido), miudezas espalhadas, enfeite do topo, pendentes, chão e um enfeite de canto (Editorial). */
+  var CENA_BASE = {
+    pendPos: [[0.07, 300, 40], [0.18, 190, 32], [0.82, 220, 34], [0.93, 330, 42]],
+    pendEditorial: [[0.66, 170, 30], [0.78, 290, 40], [0.9, 200, 32]]
+  };
+  var CENAS = {
+    natal: {
+      del: { fundo: '#fbf3e6', circ: ['#f7dcd8', '#dbe9de'], moldura: NT.ouro }, div: { fundo: '#c63d45', manchas: ['#a92f38', '#2f5d46'] },
+      miudo: function (ctx, x, y, s, k, div) { floco(ctx, x, y, s, div ? 'rgba(255,255,255,.75)' : ['rgba(179,52,63,.28)', 'rgba(47,93,70,.28)', 'rgba(201,162,74,.45)'][k % 3]); },
+      edMiudo: function (ctx, x, y, s) { floco(ctx, x, y, s, 'rgba(201,162,74,.4)'); },
+      topo: function (ctx, F, r, div, x0, x1, est) {
+        festao(ctx, x0, x1, 4, x0 > 0 ? 22 : 46, r, { esp: 66 * est + 14, luzes: true,
+          bolas: x0 > 0 ? [] : [{ t: 0.3, raio: 22, cor: div ? NT.ouroClaro : NT.verm, escura: div ? NT.ouro : NT.vermEsc }, { t: 0.7, raio: 22, cor: div ? '#fff' : NT.ouroClaro, escura: div ? '#ddd' : NT.ouro }],
+          lacos: x0 > 0 ? [{ t: 0.03, s: 40, cor: NT.verm }] : [{ t: 0.06, s: 46 * est + 8, cor: div ? '#fff' : NT.verm }, { t: 0.94, s: 46 * est + 8, cor: div ? '#fff' : NT.verm }] });
+      },
+      pend: function (ctx, x, comp, tam, k, div) {
+        var c = div ? [['#fff3c4', NT.ouro], [NT.verdeClaro, NT.verdeEsc], ['#ffffff', '#d8d8d8'], [NT.ouroClaro, NT.ouro]] : [[NT.verm, NT.vermEsc], [NT.verdeClaro, NT.verdeEsc], [NT.ouroClaro, NT.ouro], [NT.verm, NT.vermEsc]];
+        pendente(ctx, x, 0, comp, tam, c[k % 4][0], c[k % 4][1]);
+      },
+      chao: function (ctx, F, r, div) { colinasNeve(ctx, F, '#fff', true, r); },
+      canto: function (ctx, x, y, s) { azevinho(ctx, x, y, s, Math.PI); }
+    },
+    pascoa: {
+      del: { fundo: '#f8f3fb', circ: ['#e9dcf5', '#dff0e0'], moldura: '#b89ad6' }, div: { fundo: '#9b6cc2', manchas: ['#86599f', '#7fb48a'] },
+      miudo: function (ctx, x, y, s, k, div) { flor(ctx, x, y, s * 0.9, div ? 'rgba(255,255,255,.7)' : ['#e3cff3', '#cfe8cf', '#fde2a6', '#f8cfdc'][k % 4], div ? '#ffd07f' : '#f6c14b'); },
+      edMiudo: function (ctx, x, y, s, k) { flor(ctx, x, y, s * 0.8, ['#e3cff3', '#cfe8cf', '#f8cfdc'][k % 3], '#f6c14b'); },
+      topo: function (ctx, F, r, div, x0, x1) { guirlandaFlores(ctx, x0, x1, 2, x0 > 0 ? 20 : 40, r, [{ c: '#c9a8e6', e: '#ffd07f' }, { c: '#f8c4d2', e: '#ffd07f' }, { c: '#fff', e: '#f6c14b' }, { c: '#fde2a6', e: '#e8a33a' }], '#8dbf7c'); },
+      pend: function (ctx, x, comp, tam, k) { var c = [['#c9a8e6', '#fff'], ['#9fd3a5', '#fff'], ['#f8c4d2', '#9b6cc2'], ['#fde2a6', '#9b6cc2']][k % 4]; fio(ctx, x, 0, comp - tam * 0.6, '#b89ad6'); ovoDec(ctx, x, comp, tam * 2, c[0], c[1]); laco(ctx, x, comp - tam * 1.15, tam * 0.55, '#b89ad6'); },
+      chao: function (ctx, F, r, div) {
+        colinas(ctx, F, div ? '#7fb48a' : '#bfe0b4');
+        coelho(ctx, F.w * 0.87, colinaY(F, F.w * 0.87) + 12, 150);
+        [[0.08, '#c9a8e6', '#fff'], [0.15, '#f8c4d2', '#9b6cc2'], [0.72, '#fde2a6', '#9b6cc2']].forEach(function (o) { ovoDec(ctx, F.w * o[0], colinaY(F, F.w * o[0]) + 8, 70, o[1], o[2]); });
+      },
+      canto: function (ctx, x, y, s) { ovoDec(ctx, x - s * 0.25, y, s * 0.7, '#c9a8e6', '#fff'); ovoDec(ctx, x + s * 0.2, y + s * 0.08, s * 0.6, '#f8c4d2', '#9b6cc2'); flor(ctx, x - s * 0.6, y + s * 0.2, s * 0.35, '#fff', '#f6c14b'); }
+    },
+    maes: {
+      del: { fundo: '#fdf3f3', circ: ['#f9dbe0', '#e6f0e4'], moldura: '#e3a0ac' }, div: { fundo: '#d9607a', manchas: ['#c24c66', '#f2a3b0'] },
+      miudo: function (ctx, x, y, s, k, div) { ctx.save(); ctx.fillStyle = div ? 'rgba(255,255,255,.7)' : ['rgba(217,96,122,.35)', 'rgba(242,163,176,.5)', 'rgba(143,183,132,.4)'][k % 3]; k % 2 ? coracao(ctx, x, y, s * 1.2) : folha(ctx, x, y, s * 1.4, k, ctx.fillStyle); ctx.restore(); },
+      edMiudo: function (ctx, x, y, s, k) { ctx.save(); ctx.fillStyle = 'rgba(217,96,122,.3)'; coracao(ctx, x, y, s); ctx.restore(); },
+      topo: function (ctx, F, r, div, x0, x1) { guirlandaFlores(ctx, x0, x1, 2, x0 > 0 ? 20 : 40, r, [{ c: '#e8798f', e: '#b94a63', rosa: true }, { c: '#f8c4d2', e: '#d9607a', rosa: true }, { c: '#fff', e: '#f6c14b' }, { c: '#fbd3a0', e: '#e8a33a' }], '#7fa86e'); },
+      pend: function (ctx, x, comp, tam, k, div) { fio(ctx, x, 0, comp, '#e3a0ac'); ctx.save(); ctx.fillStyle = [div ? '#fff' : '#d9607a', '#f2a3b0', div ? '#ffd07f' : '#e8798f', '#fff'][k % 4]; coracao(ctx, x, comp - 4, tam * 2.1); ctx.restore(); },
+      chao: function (ctx, F, r, div) {
+        colinas(ctx, F, div ? '#f2a3b0' : '#e6f0e4');
+        for (var i = 0; i < 9; i++) { var x = (i < 5 ? 0.03 + i * 0.045 : 0.8 + (i - 5) * 0.05) * F.w, y = colinaY(F, x) + 10, h = 60 + r() * 60;
+          fio(ctx, x, y - h, y, '#7fa86e'); folha(ctx, x, y - h * 0.4, 30, -0.6, '#7fa86e'); i % 2 ? rosa(ctx, x, y - h, 52, '#e8798f', '#b94a63') : flor(ctx, x, y - h, 46, i % 3 ? '#fff' : '#f8c4d2', '#f6c14b'); }
+      },
+      canto: function (ctx, x, y, s) { folha(ctx, x, y, s * 0.6, Math.PI * 0.85, '#7fa86e'); folha(ctx, x, y, s * 0.6, Math.PI * 1.2, '#8dbf7c'); rosa(ctx, x - s * 0.15, y - s * 0.05, s * 0.5, '#e8798f', '#b94a63'); rosa(ctx, x + s * 0.22, y + s * 0.1, s * 0.4, '#f8c4d2', '#d9607a'); flor(ctx, x - s * 0.45, y + s * 0.2, s * 0.3, '#fff', '#f6c14b'); }
+    },
+    namorados: {
+      del: { fundo: '#fdf2f2', circ: ['#f8d5d9', '#f3e3d3'], moldura: '#e08a96' }, div: { fundo: '#c8384f', manchas: ['#a92a3f', '#e2707f'] },
+      miudo: function (ctx, x, y, s, k, div) { ctx.save(); ctx.fillStyle = div ? 'rgba(255,255,255,.7)' : ['rgba(200,56,79,.3)', 'rgba(226,112,127,.4)', 'rgba(248,144,154,.45)'][k % 3]; coracao(ctx, x, y, s * 1.3); ctx.restore(); },
+      edMiudo: function (ctx, x, y, s) { ctx.save(); ctx.fillStyle = 'rgba(200,56,79,.3)'; coracao(ctx, x, y, s); ctx.restore(); },
+      topo: function (ctx, F, r, div, x0, x1, est) { varalCoracoes(ctx, x0, x1, 6, x0 > 0 ? 24 : 44, 58 * est + 10, div ? ['#fff', '#fde4e4', '#ffd07f'] : ['#c8384f', '#f8909a', '#e2707f', '#fff']); },
+      pend: function (ctx, x, comp, tam, k, div) { fio(ctx, x, 0, comp, 'rgba(120,60,40,.45)'); var g = ctx.createLinearGradient(x, comp - tam, x, comp + tam * 2); g.addColorStop(0, '#fff'); g.addColorStop(0.3, [div ? '#fff' : '#c8384f', '#f8909a', '#e2707f', div ? '#ffd07f' : '#c8384f'][k % 4]); ctx.save(); ctx.fillStyle = g; coracao(ctx, x, comp - 4, tam * 2.3); ctx.restore(); },
+      chao: function (ctx, F, r, div) {
+        colinas(ctx, F, div ? '#e2707f' : '#f8d5d9');
+        for (var i = 0; i < 10; i++) { var x = (i < 5 ? 0.03 + i * 0.05 : 0.75 + (i - 5) * 0.055) * F.w; ctx.save(); ctx.fillStyle = ['#c8384f', '#f8909a', '#fff', '#e2707f'][i % 4]; coracao(ctx, x, colinaY(F, x) - 10 - r() * 40, 36 + r() * 30); ctx.restore(); }
+      },
+      canto: function (ctx, x, y, s) { ctx.save(); ctx.fillStyle = '#f8909a'; coracao(ctx, x + s * 0.18, y - s * 0.3, s * 0.6); ctx.fillStyle = '#c8384f'; coracao(ctx, x - s * 0.15, y - s * 0.4, s * 0.75); ctx.restore(); }
+    },
+    junina: {
+      del: { fundo: '#fff6e6', circ: ['#fde3b8', '#e3eed8'], moldura: '#d39a4a' }, div: { fundo: '#c97a16', manchas: ['#a8620e', '#3f7a52'] },
+      miudo: function (ctx, x, y, s, k, div) { ctx.save(); ctx.fillStyle = div ? 'rgba(255,255,255,.7)' : ['rgba(201,122,22,.4)', 'rgba(200,56,79,.3)', 'rgba(63,122,82,.35)'][k % 3]; estrela(ctx, x, y, s * 0.8); ctx.restore(); },
+      edMiudo: function (ctx, x, y, s) { ctx.save(); ctx.fillStyle = 'rgba(201,122,22,.35)'; estrela(ctx, x, y, s * 0.7); ctx.restore(); },
+      topo: function (ctx, F, r, div, x0, x1, est) {
+        var cores = ['#e8562a', '#f2c230', '#3f8fc4', '#e2707f', '#5aa05a', '#9b6cc2'];
+        bandeirolas(ctx, x0, x1, 4, x0 > 0 ? 18 : 30, 56 * est + 12, cores, 'junina', true);
+        if (x0 <= 0) bandeirolas(ctx, x0, x1, 120 * est, 46, 48 * est + 10, cores.slice(3).concat(cores.slice(0, 3)), 'junina', true);
+      },
+      pend: function (ctx, x, comp, tam, k) { var c = [['#e8562a', '#f2c230'], ['#3f8fc4', '#fff'], ['#5aa05a', '#f2c230'], ['#e2707f', '#fff']][k % 4]; fio(ctx, x, 0, comp - tam * 1.2, '#5b3a22'); lanterna(ctx, x, comp, tam * 2.1, c[0], c[1]); },
+      chao: function (ctx, F, r, div) {
+        colinas(ctx, F, div ? '#e8b45a' : '#f1d59a');
+        fogueira(ctx, F.w * 0.1, colinaY(F, F.w * 0.1) + 18, 120);
+        milho(ctx, F.w * 0.86, colinaY(F, F.w * 0.86) + 20, 140, 0.25); milho(ctx, F.w * 0.93, colinaY(F, F.w * 0.93) + 20, 120, -0.2);
+      },
+      canto: function (ctx, x, y, s) { milho(ctx, x - s * 0.1, y + s * 0.4, s * 0.9, -0.5); milho(ctx, x + s * 0.2, y + s * 0.4, s * 0.8, -0.1); }
+    },
+    pais: {
+      del: { fundo: '#f3f6f9', circ: ['#d9e5f0', '#efe3d3'], moldura: '#8fb0cc' }, div: { fundo: '#3f6f99', manchas: ['#2f577b', '#c99a6a'] },
+      miudo: function (ctx, x, y, s, k, div) { ctx.save(); ctx.fillStyle = div ? 'rgba(255,255,255,.65)' : ['rgba(63,111,153,.3)', 'rgba(201,154,106,.4)', 'rgba(143,176,204,.45)'][k % 3]; estrela(ctx, x, y, s * 0.7); ctx.restore(); },
+      edMiudo: function (ctx, x, y, s) { ctx.save(); ctx.fillStyle = 'rgba(63,111,153,.3)'; estrela(ctx, x, y, s * 0.6); ctx.restore(); },
+      topo: function (ctx, F, r, div, x0, x1, est) { bandeirolas(ctx, x0, x1, 4, x0 > 0 ? 18 : 32, 60 * est + 12, div ? ['#fff', '#c99a6a', '#bcd3e6', '#2f577b'] : ['#3f6f99', '#c99a6a', '#bcd3e6', '#2f4a66'], 'tri'); },
+      pend: function (ctx, x, comp, tam, k, div) { fio(ctx, x, 0, comp - tam * 1.4, '#8fb0cc'); if (k % 2) { ctx.save(); ctx.fillStyle = div ? '#ffd07f' : '#c99a6a'; estrela(ctx, x, comp - tam * 0.4, tam * 1.1); ctx.restore(); } else gravata(ctx, x, comp - tam * 1.4, tam * 3, div ? '#fff' : '#2f4a66', div ? '#bcd3e6' : '#c99a6a'); },
+      chao: function (ctx, F, r, div) { colinas(ctx, F, div ? '#2f577b' : '#d9e5f0', 14); colinas(ctx, F, div ? '#bcd3e6' : '#bcd3e6', 46); borboleta(ctx, F.w * 0.1, colinaY(F, F.w * 0.1) + 10, 110, '#2f4a66'); borboleta(ctx, F.w * 0.9, colinaY(F, F.w * 0.9) + 10, 110, '#c99a6a'); },
+      canto: function (ctx, x, y, s) { borboleta(ctx, x, y, s * 0.9, '#2f4a66'); }
+    },
+    criancas: {
+      del: { fundo: '#f2faf8', circ: ['#d4efe9', '#fde9c4'], moldura: '#7cc3b8' }, div: { fundo: '#2f8f84', manchas: ['#257469', '#f4b860'] },
+      miudo: function (ctx, x, y, s, k, div, r) { confete(ctx, x, y, s * 1.2, div ? ['#fff', '#ffd07f', '#fde4e4'][k % 3] : ['#f8909a', '#ffd07f', '#7cc3b8', '#9b6cc2', '#3f8fc4'][k % 5], r() * 3); },
+      edMiudo: function (ctx, x, y, s, k, r) { confete(ctx, x, y, s, ['#f8909a', '#ffd07f', '#7cc3b8', '#9b6cc2'][k % 4], r() * 3); },
+      topo: function (ctx, F, r, div, x0, x1, est) { bandeirolas(ctx, x0, x1, 4, x0 > 0 ? 18 : 32, 58 * est + 12, ['#f8909a', '#ffd07f', '#7cc3b8', '#9b6cc2', '#3f8fc4', '#8fc79a'], 'tri'); },
+      pend: function (ctx, x, comp, tam, k) { fio(ctx, x, 0, comp - tam * 2, 'rgba(90,60,40,.45)'); pirulito(ctx, x, comp + tam * 0.4, tam * 2.4, [['#f8909a', '#fff'], ['#ffd07f', '#e8562a'], ['#7cc3b8', '#fff'], ['#9b6cc2', '#ffd07f']][k % 4]); },
+      chao: function (ctx, F, r, div) {
+        colinas(ctx, F, div ? '#f4b860' : '#ffe6a8', 0);
+        [[0.06, '#f8909a'], [0.12, '#3f8fc4'], [0.17, '#ffd07f'], [0.84, '#9b6cc2'], [0.9, '#7cc3b8'], [0.95, '#e8562a']].forEach(function (b, i) { balaoCor(ctx, F.w * b[0], colinaY(F, F.w * b[0]) - 150 - (i % 3) * 50, 90, b[1], 120 + (i % 3) * 50); });
+      },
+      canto: function (ctx, x, y, s) { balaoCor(ctx, x - s * 0.3, y - s * 0.3, s * 0.6, '#f8909a', s * 0.5); balaoCor(ctx, x + s * 0.1, y - s * 0.45, s * 0.6, '#ffd07f', s * 0.6); balaoCor(ctx, x + s * 0.35, y - s * 0.15, s * 0.55, '#7cc3b8', s * 0.4); }
+    },
+    anonovo: {
+      del: { fundo: '#fbf7ec', circ: ['#f3e6c2', '#e8e4f0'], moldura: NT.ouro }, div: { fundo: '#1f2a44', manchas: ['#2c3a5c', '#3a3156'], chamCor: '#ecd28c' },
+      miudo: function (ctx, x, y, s, k, div) { brilho(ctx, x, y, s * 0.8, div ? ['#ecd28c', '#fff', '#c9a24a'][k % 3] : ['rgba(201,162,74,.6)', 'rgba(168,132,27,.45)', 'rgba(150,140,190,.4)'][k % 3]); },
+      edMiudo: function (ctx, x, y, s) { brilho(ctx, x, y, s * 0.7, 'rgba(201,162,74,.5)'); },
+      topo: function (ctx, F, r, div, x0, x1, est) {
+        var pt = curva(x0, x1, 6, x0 > 0 ? 20 : 40); cordao(ctx, pt, div ? '#ecd28c' : '#c9a24a', 3);
+        for (var t = 0.03; t < 1; t += 0.05) { var q = pt(t); ctx.save(); ctx.globalAlpha = 0.35; ctx.fillStyle = '#ffe9a8'; ctx.beginPath(); ctx.arc(q.x, q.y + 8, 15, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1; ctx.beginPath(); ctx.arc(q.x, q.y + 8, 6, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
+        for (var i = 0; i < 8; i++) { var p = pt(0.06 + i * 0.125); serpentina(ctx, p.x, p.y, 70 + r() * 80 * est, ['#c9a24a', '#e2707f', '#8aa7b8', '#ecd28c'][i % 4], r); }
+      },
+      pend: function (ctx, x, comp, tam, k, div) { fio(ctx, x, 0, comp - tam * 1.2, div ? '#ecd28c' : NT.ouro); if (k % 2) globo(ctx, x, comp, tam); else { ctx.save(); ctx.fillStyle = div ? '#ecd28c' : NT.ouro; estrela(ctx, x, comp - tam * 0.2, tam * 1.15); ctx.restore(); } },
+      chao: function (ctx, F, r, div) {
+        var c = div ? ['#ecd28c', '#e2707f', '#8ec5e8'] : ['#c9a24a', '#e2707f', '#8aa7b8'];
+        fogos(ctx, F.w * 0.09, colinaY(F, F.w * 0.09) - 60, 72, c[0], r); fogos(ctx, F.w * 0.91, colinaY(F, F.w * 0.91) - 120, 80, c[1], r); fogos(ctx, F.w * 0.88, colinaY(F, F.w * 0.88) + 30, 46, c[2], r);
+      },
+      canto: function (ctx, x, y, s, r) { fogos(ctx, x, y - s * 0.2, s * 0.45, NT.ouro, r); brilho(ctx, x - s * 0.5, y + s * 0.2, s * 0.15, NT.ouro); }
+    },
+    outra: {
+      del: { fundo: '#fff3db', circ: ['#fde4e4', '#cde2ee'], moldura: '#c98f72' }, div: { fundo: '#f8909a', manchas: ['#ffd0d4', '#cde2ee'] },
+      miudo: function (ctx, x, y, s, k, div, r) { confete(ctx, x, y, s * 1.2, div ? ['#fff', '#ffd07f', '#cde2ee'][k % 3] : ['#f8909a', '#ffd07f', '#cde2ee', '#d6cfe0'][k % 4], r() * 3); },
+      edMiudo: function (ctx, x, y, s, k, r) { confete(ctx, x, y, s, ['#f8909a', '#ffd07f', '#cde2ee'][k % 3], r() * 3); },
+      topo: function (ctx, F, r, div, x0, x1, est) { bandeirolas(ctx, x0, x1, 4, x0 > 0 ? 18 : 32, 56 * est + 12, ['#f8909a', '#ffd07f', '#cde2ee', '#d6cfe0', '#fff'], 'tri'); },
+      pend: function (ctx, x, comp, tam, k, div) { fio(ctx, x, 0, comp - tam, 'rgba(90,60,40,.4)'); ctx.save(); ctx.fillStyle = [div ? '#fff' : '#f8909a', '#ffd07f', '#cde2ee', '#d6cfe0'][k % 4]; estrela(ctx, x, comp, tam * 1.1); ctx.restore(); },
+      chao: function () {},
+      canto: function (ctx, x, y, s, r) { for (var i = 0; i < 12; i++) confete(ctx, x + (r() - 0.5) * s, y + (r() - 0.5) * s * 0.6, 22, ['#f8909a', '#ffd07f', '#cde2ee', '#d6cfe0'][i % 4], r() * 3); }
+    }
+  };
+  function cenaFundo(c, ctx, F, r) {
+    var W = F.w, H = F.h, est = F.h >= 1900 ? 1 : F.h >= 1350 ? 0.85 : 0.72;
+    if (E.id === 'editorial') {
+      ctx.fillStyle = '#f6efe6'; ctx.fillRect(0, 0, W, H);
+      for (var e = 0; e < 14; e++) c.edMiudo(ctx, 40 + r() * (W - 80), H * 0.5 + r() * H * 0.45, 12 + r() * 16, e, r);
+      return;
+    }
+    var div = E.id === 'divertido', d = div ? c.div : c.del;
+    ctx.fillStyle = d.fundo; ctx.fillRect(0, 0, W, H);
+    ctx.save(); ctx.globalAlpha = div ? 0.5 : 0.7;
+    if (div) { mancha(ctx, 40, H * 0.35, 380, 340, d.manchas[0]); mancha(ctx, W, H * 0.7, 360, 360, d.manchas[1]); }
+    else { ctx.fillStyle = d.circ[0]; ctx.beginPath(); ctx.arc(-60, H * 0.4, 360, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = d.circ[1]; ctx.beginPath(); ctx.arc(W + 60, H * 0.62, 400, 0, Math.PI * 2); ctx.fill(); }
+    ctx.restore();
+    for (var i = 0; i < 26; i++) c.miudo(ctx, r() * W, 120 + r() * (H - 240), 10 + r() * 18, i, div, r);
+    if (!div) { ctx.save(); ctx.strokeStyle = d.moldura; ctx.lineWidth = 4; ctx.setLineDash([14, 12]); rr(ctx, 34, 34, W - 68, H - 68, 56); ctx.stroke(); ctx.restore(); }
+    c.chao(ctx, F, r, div);
+    CENA_BASE.pendPos.forEach(function (p, k) { c.pend(ctx, W * p[0], p[1] * est + 40, p[2] * est + 6, k, div); });
+    c.topo(ctx, F, r, div, -40, W + 40, est);
+  }
+  function cenaFrente(c, ctx, F, r) {
+    if (E.id !== 'editorial') return;
+    var W = F.w, est = F.h >= 1900 ? 1 : F.h >= 1350 ? 0.85 : 0.72;
+    CENA_BASE.pendEditorial.forEach(function (p, k) { c.pend(ctx, W * p[0], p[1] * est + 30, p[2] * est + 6, k + 1, false); });
+    c.topo(ctx, F, r, false, 330, W + 40, est);
+    c.canto(ctx, W - 120, FOTO ? FOTO.h - 10 : F.h * 0.5, 110 * est + 20, r);
+  }
+
   function fundo(ctx, F, tema, seed) {
     var W = F.w, H = F.h, r = rnd(seed);
+    if (tema && CENAS[tema.cena]) return cenaFundo(CENAS[tema.cena], ctx, F, r);
     if (E.id === 'editorial') {
       ctx.fillStyle = E.fundo; ctx.fillRect(0, 0, W, H);
       if (tema && tema.deco === 'bandeirinhas') bandeirinhas(ctx, W, 0, [tema.cor, '#b05a5f', '#d8b48a', '#8aa7b8', '#9fb58a']);
@@ -1201,7 +1584,7 @@ window.Arte = (function () {
   }
   function desenharData(ctx, F, o, img, y0, y1, tema) {
     var blocos = [];
-    blocos.push(blocoTexto(ctx, F, o.titulo || tema.titulo, { titulo: true, max: grande(F, 110, 128, 92), min: 56, linhas: 2, cor: E.id === 'delicado' ? tema.cor : null, lh: 1.05 }));
+    blocos.push(blocoTexto(ctx, F, o.titulo || tema.titulo, { titulo: true, max: grande(F, 110, 128, 92), min: 56, linhas: 2, cor: E.id === 'delicado' || (tema.cena && E.id === 'editorial') ? tema.cor : null, lh: 1.05 }));
     blocos.push(blocoTexto(ctx, F, o.texto, { max: grande(F, 38, 42, 32), min: 24, linhas: grande(F, 3, 4, 2) }));
     if (o.ate) {
       var t = 'Encomendas até ' + dataBR(o.ate), tam = grande(F, 38, 44, 34);
@@ -1262,8 +1645,9 @@ window.Arte = (function () {
 
   /* ---------- cardápio (várias páginas quando não cabe) ---------- */
   function linhasCardapio(ctx, F, o) {
-    var w = F.w - 2 * 80, linhas = [], ultimaCat = null, nomes = o.categorias || {};
+    var w0 = F.w - 2 * 80, linhas = [], ultimaCat = null, nomes = o.categorias || {}, imgs = o._imgs || null, MINI = miniTam(F);
     (o.produtos || []).forEach(function (p) {
+      var w = imgs ? w0 - MINI - 26 : w0;
       if (p.categoria !== ultimaCat) { linhas.push({ tipo: 'cat', texto: nomes[p.categoria] || p.categoria, h: 92 }); ultimaCat = p.categoria; }
       var precos = o.mostrarPreco ? precosProduto(p) : [], unico = precos.length === 1 ? precos[0] : '', varios = precos.length > 1 ? precos.join('  ·  ') : '';
       ctx.font = fonte(700, 36, CORPO); var wp = unico ? (ctx.font = fonte(800, 34, CORPO), ctx.measureText(unico).width + 30) : 0;
@@ -1272,9 +1656,24 @@ window.Arte = (function () {
       if (varios) { ctx.font = fonte(700, 27, CORPO); sub = quebrar(ctx, varios, w); }
       var desc = null; if (o.descricoes && p.descricao) desc = caber(ctx, p.descricao, { font: function (t) { return fonte(400, t, CORPO); }, max: 26, min: 24, w: w, linhas: 2 });
       var h = altura(nome) + sub.length * 36 + (desc ? altura(desc) + 2 : 0) + 22;
-      linhas.push({ tipo: 'item', nome: nome, unico: unico, sub: sub, desc: desc, h: h, cat: ultimaCat });
+      if (imgs) h = Math.max(h, MINI + 22);
+      linhas.push({ tipo: 'item', nome: nome, unico: unico, sub: sub, desc: desc, h: h, cat: ultimaCat, img: imgs ? imgs[p.id] || null : undefined, inicial: String(p.nome || '?').charAt(0).toUpperCase() });
     });
     return linhas;
+  }
+  function miniTam(F) { return F.h >= 1900 ? 118 : F.h >= 1350 ? 108 : 92; }
+  /** Miniatura da foto ao lado do nome; produto sem foto ganha um círculo com a inicial. */
+  function miniatura(ctx, F, l, x, y) {
+    var s = miniTam(F), circ = E.id !== 'editorial', rad = circ ? s / 2 : 18;
+    ctx.save();
+    if (E.id === 'divertido') { ctx.fillStyle = C.choco; rr(ctx, x + 5, y + 6, s, s, rad); ctx.fill(); }
+    else { ctx.shadowColor = 'rgba(75,26,10,.18)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 4; }
+    ctx.fillStyle = '#fff'; rr(ctx, x - 5, y - 5, s + 10, s + 10, rad + 5); ctx.fill();
+    ctx.restore();
+    ctx.save(); rr(ctx, x, y, s, s, rad); ctx.clip();
+    if (l.img) cobrir(ctx, l.img, x, y, s, s, {});
+    else { ctx.fillStyle = E.id === 'editorial' ? '#efe4d6' : C.rosaClaro; ctx.fillRect(x, y, s, s); ctx.fillStyle = E.id === 'editorial' ? '#b05a5f' : C.rosaTexto; ctx.textAlign = 'center'; ctx.font = fonte(700, s * 0.5, E.id === 'editorial' ? PLAY : TIT); ctx.fillText(l.inicial, x + s / 2, y + s * 0.67); }
+    ctx.restore();
   }
   function paginasCardapio(F, linhas, y0, y1) {
     var pags = [[]], usado = 0, disp = y1 - y0;
@@ -1301,6 +1700,10 @@ window.Arte = (function () {
         var tw = ctx.measureText(t).width; ctx.strokeStyle = C.rosa; ctx.lineWidth = 3; ctx.setLineDash([2, 10]); ctx.lineCap = 'round';
         ctx.beginPath(); ctx.moveTo(m + tw + 24, y + 44); ctx.lineTo(m + w, y + 44); ctx.stroke(); ctx.setLineDash([]);
       } else {
+        var mx = m;
+        if (l.img !== undefined) { var s = miniTam(F); miniatura(ctx, F, l, m, y + Math.max(0, (l.h - 22 - s) / 2)); mx = m + s + 26; }
+        var txH = altura(l.nome) + l.sub.length * 36 + (l.desc ? altura(l.desc) + 2 : 0), yt = l.img !== undefined ? y + Math.max(0, (l.h - 22 - txH) / 2) : y;
+        (function (m, y, w) {
         ctx.font = fonte(700, l.nome.tam, CORPO); escrever(ctx, l.nome, m, y, C.texto, 'left');
         if (l.unico) {
           ctx.font = fonte(800, 34, CORPO); ctx.fillStyle = C.choco; ctx.textAlign = 'right'; ctx.fillText(l.unico, m + w, y + l.nome.tam * 0.9);
@@ -1310,6 +1713,7 @@ window.Arte = (function () {
         var yy = y + altura(l.nome);
         l.sub.forEach(function (s) { ctx.font = fonte(700, 27, CORPO); ctx.fillStyle = C.choco; ctx.textAlign = 'left'; ctx.fillText(s, m, yy + 26); yy += 36; });
         if (l.desc) { ctx.font = fonte(400, l.desc.tam, CORPO); escrever(ctx, l.desc, m, yy, C.suave, 'left'); }
+        })(mx, yt, m + w - mx);
       }
       y += l.h;
     });
@@ -1320,8 +1724,12 @@ window.Arte = (function () {
   function gerar(o) {
     var F = FORMATOS[o.formato] || FORMATOS.feed, tema = o.tipo === 'data' ? (TEMAS[o.tema] || TEMAS.outra) : null;
     E = ESTILOS[o.estilo] || ESTILOS.delicado; FOTO = null;
-    return Promise.all([fontes(), logo(), loadImg(o.foto || null)]).then(function (r) {
+    if (tema && CENAS[tema.cena] && E.id === 'divertido' && CENAS[tema.cena].div.chamCor) E = Object.assign({}, E, { chamCor: CENAS[tema.cena].div.chamCor });
+    var fotosP = o.tipo === 'cardapio' && o.fotos ? Promise.all(Object.keys(o.fotos).map(function (id) { return loadImg(o.fotos[id]).then(function (i) { return [id, i]; }, function () { return [id, null]; }); }))
+      .then(function (l) { var m = {}; l.forEach(function (x) { if (x[1]) m[x[0]] = x[1]; }); return m; }) : Promise.resolve(null);
+    return Promise.all([fontes(), logo(), loadImg(o.foto || null), fotosP]).then(function (r) {
       var lg = r[1], img = r[2];
+      if (r[3]) o = Object.assign({}, o, { _imgs: r[3] });
       function tela() { var cv = document.createElement('canvas'); cv.width = F.w; cv.height = F.h; var ctx = cv.getContext('2d'); fundo(ctx, F, tema, hash(o.tipo + (o.titulo || '') + (o.tema || '') + E.id)); return { cv: cv, ctx: ctx }; }
       function tituloCardapio(ctx, b, y) { ctx.font = fonte(E.titPeso, b.tam, E.titFam); if (E.sombra) escrever(ctx, b, F.w / 2 + 7, y + 7, E.sombra); escrever(ctx, b, F.w / 2, y, E.titCor); }
       if (o.tipo === 'cardapio') {
@@ -1346,7 +1754,7 @@ window.Arte = (function () {
       y1b = rodape(t.ctx, F, o);
       if (o.tipo === 'produto') desenharProduto(t.ctx, F, o, img, y0b, y1b);
       else if (o.tipo === 'promo') desenharPromo(t.ctx, F, o, img, y0b, y1b);
-      else if (o.tipo === 'data') desenharData(t.ctx, F, o, img, y0b, y1b, tema);
+      else if (o.tipo === 'data') { desenharData(t.ctx, F, o, img, y0b, y1b, tema); if (CENAS[tema.cena]) cenaFrente(CENAS[tema.cena], t.ctx, F, rnd(hash('frente' + o.tema))); }
       else desenharAgenda(t.ctx, F, o, y0b, y1b);
       return [t.cv];
     });
@@ -1401,7 +1809,39 @@ window.Arte = (function () {
   var TITULOS = { pedidos: ['Seus', 'pedidos'], agenda: ['Agenda de', 'encomendas'], produtos: ['Seus', 'produtos'], receitas: ['Receitas e', 'custos'],
     clientes: ['Seus', 'clientes'], financeiro: ['Financeiro e', 'relatórios'], etiquetas: ['Etiquetas', 'adesivas'], divulgacao: ['Divulgação', 'nas redes'],
     config: ['Configurações do', 'negócio'], inicio: ['Início', ''] };
-  var call = API.call.bind(API);
+  /* Memória de leituras (v0.9.1): a tela abre na hora com a última resposta vista e confere
+     com o servidor em segundo plano; se algo mudou, redesenha a tela. Qualquer gravação limpa a memória. */
+  var LEITURA = /^(config\.get|admin\.me|producao\.lista|[a-z]+\.(list|get|meta|alertas|periodo|dias|receber))$/;
+  var MEM = {}, MEM_FRESCO = 15000, MEM_MAX = 600000, memTimer = null;
+  function memLimpar() { MEM = {}; }
+  function memRedesenhar() {
+    clearTimeout(memTimer);
+    memTimer = setTimeout(function () {
+      var ativo = document.activeElement;
+      var editando = document.querySelector('.modal-back') || (ativo && content && content.contains(ativo) && /INPUT|SELECT|TEXTAREA/.test(ativo.tagName));
+      if (!editando && ME) go(current, true);   // sem modal aberto e sem digitação em curso
+    }, 300);
+  }
+  function call(action, payload) {
+    if (!LEITURA.test(action)) {
+      memLimpar();
+      return API.call(action, payload).then(function (r) { memLimpar(); return r; });
+    }
+    var k = action + '|' + JSON.stringify(payload || {}), e = MEM[k], agora = Date.now(), tela = current;
+    var buscar = function () {
+      var p = API.call(action, payload).then(function (r) {
+        var antes = MEM[k] && MEM[k].json, json = JSON.stringify(r);
+        MEM[k] = { t: Date.now(), json: json, p: Promise.resolve(r) };
+        if (e && antes !== json && tela === current) memRedesenhar();
+        return r;
+      }, function (err) { if (MEM[k] && MEM[k].p === p) delete MEM[k]; throw err; });
+      if (!e) MEM[k] = { t: agora, p: p };
+      return p;
+    };
+    if (!e || agora - e.t > MEM_MAX) { e = null; return buscar(); }
+    if (agora - e.t > MEM_FRESCO && e.json) { e.t = agora; buscar().catch(function () {}); }
+    return e.p.then(function (r) { return JSON.parse(JSON.stringify(r)); });   // cópia: a tela pode alterar o objeto
+  }
   function svg(name) { var s = h('span', { class: 'ic', 'aria-hidden': 'true' }); s.innerHTML = '<svg viewBox="0 0 24 24">' + ICONS[name] + '</svg>'; return s; }
   var GOOGLE_G = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>';
 
@@ -1467,8 +1907,8 @@ window.Arte = (function () {
       h('div', { class: 'item' }, h('span', { class: 'grow small' }, ME.nome + ' · ' + ME.perfil_nome),
         h('button', { class: 'btn secondary sm', onclick: function () { m.close(); sair(); } }, 'Sair'))), { noFocus: true });
   }
-  function sair() { Auth.logout().then(function () { ME = null; loginScreen(); }); }
-  function go(id) {
+  function sair() { Auth.logout().then(function () { ME = null; memLimpar(); loginScreen(); }); }
+  function go(id, quieto) {
     current = id;
     var v = VIEWS.filter(function (x) { return x.id === id; })[0];
     var t = TITULOS[id] || [v.label, ''];
@@ -1478,8 +1918,7 @@ window.Arte = (function () {
       var on = b.getAttribute('data-view') === id || (b.getAttribute('data-view') === 'mais' && !v.main);
       b.setAttribute('aria-current', on ? 'page' : 'false');
     });
-    U.mount(content, U.loading());
-    window.scrollTo(0, 0);
+    if (!quieto) { U.mount(content, U.loading()); window.scrollTo(0, 0); }
     if (id === 'inicio') return viewInicio();
     if (id === 'config') return viewConfig();
     if (id === 'receitas') return viewReceitas();
@@ -2720,7 +3159,7 @@ window.Arte = (function () {
 
   /* ---------------- Divulgação ---------------- */
   var DV = { tipo: 'produto', formato: 'feed', estilo: (function () { try { return localStorage.getItem('rm-arte-estilo') || 'delicado'; } catch (e) { return 'delicado'; } })(), fotoFonte: 'produto', zoom: 100, fotoX: 50, fotoY: 50, mostrarPreco: true, ctWhats: true, ctInsta: true, ctSite: false,
-    semanas: 4, descricoes: false, tema: 'maes', selo: 'Novidade', t: {}, sel: null, dias: {} };
+    semanas: 4, descricoes: false, fotosCardapio: true, tema: 'maes', selo: 'Novidade', t: {}, sel: null, dias: {} };
   var DV_FOTOS = {}, DV_GERADAS = [], DV_SPEC = null;
   var DV_PADRAO = {
     produto: { chamada: 'Faça sua encomenda!' }, cardapio: { titulo: 'Cardápio' }, promo: { chamada: '' },
@@ -2819,6 +3258,7 @@ window.Arte = (function () {
         }));
         form.appendChild(grupo('Produtos no cardápio', produtos.length ? lista : h('p', { class: 'xs muted' }, 'Nenhum produto ativo.'), 'Começa com os produtos exibidos no site. Se não couber, o cardápio vira mais de uma imagem.'));
         form.appendChild(check('descricoes', 'Mostrar descrições'));
+        form.appendChild(check('fotosCardapio', 'Mostrar fotos dos produtos'));
       } else if (DV.tipo === 'promo') {
         form.appendChild(U.field('Selo', inp({ name: 'selo', list: 'listaSelos' }, 'selo', DV)));
         form.appendChild(h('datalist', { id: 'listaSelos' }, Arte.SELOS.map(function (x) { return h('option', { value: x }); })));
@@ -2932,16 +3372,19 @@ window.Arte = (function () {
         if (DV.tipo === 'produto' || DV.tipo === 'promo' || DV.tipo === 'data') o.produto = produto || null;
         if (DV.tipo === 'promo') { o.selo = DV.selo; o.precoDe = String(T.precoDe || '').replace(/\./g, '').replace(',', '.'); o.precoPor = String(T.precoPor || '').replace(/\./g, '').replace(',', '.'); o.validade = T.validade; }
         if (DV.tipo === 'data') { o.tema = DV.tema; o.ate = T.ate; }
-        if (DV.tipo === 'cardapio') { o.produtos = produtos.filter(function (p) { return DV.sel[p.id]; }); o.categorias = PMETA.categorias; o.descricoes = DV.descricoes; }
+        if (DV.tipo === 'cardapio') { o.produtos = produtos.filter(function (p) { return DV.sel[p.id]; }); o.categorias = PMETA.categorias; o.descricoes = DV.descricoes; o.comFotos = DV.fotosCardapio; }
         if (DV.tipo === 'agenda') o.dias = diasArte();
         return o;
       }
       function gerar() {
         var meu = ++seq, o = especificacao();
+        var fotosP = o.tipo === 'cardapio' && o.comFotos ? Promise.all(o.produtos.map(function (p) {
+          return p.foto_url ? dvFotoProduto(p.id).then(function (f) { return [p.id, f]; }, function () { return [p.id, null]; }) : Promise.resolve([p.id, null]);
+        })).then(function (l) { var m = {}; l.forEach(function (x) { m[x[0]] = x[1]; }); return m; }) : Promise.resolve(null);
         var fotoP = !comFoto || DV.fotoFonte === 'nenhuma' ? Promise.resolve(null) : DV.fotoFonte === 'upload' ? Promise.resolve(DV.upload || null) : produto && produto.foto_url ? dvFotoProduto(produto.id) : Promise.resolve(null);
         prev.classList.add('gerando');
         fotoP.catch(function (e) { U.mount(aviso, h('div', { class: 'alert warn' }, 'Foto do produto indisponível: ' + e.message)); return null; })
-          .then(function (f) { o.foto = f; return Arte.gerar(o); })
+          .then(function (f) { o.foto = f; return fotosP; }).then(function (fs) { if (fs) o.fotos = fs; return Arte.gerar(o); })
           .then(function (cvs) {
             if (meu !== seq) return;
             DV_GERADAS = cvs; DV_SPEC = o; prev.classList.remove('gerando');
@@ -3192,7 +3635,10 @@ window.Arte = (function () {
   }
 
   /* ---------------- Inicialização ---------------- */
-  function boot() { shell(); go('inicio'); contarNovos(); }
+  function boot() {
+    shell(); go('inicio'); contarNovos();
+    setTimeout(function () { pmeta().catch(function () {}); ometa().catch(function () {}); call('produtos.list').catch(function () {}); }, 1500);   // adianta dados de apoio
+  }
   API.beforeCall = function () { return Auth.token(); };
   API.onAuthError = function () {
     return Auth.token(true).then(function (t) {
